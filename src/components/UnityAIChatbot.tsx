@@ -1,10 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Bot, X, Send, Sparkles, ArrowRight, ShieldCheck, CheckCircle2, Copy, Check, CornerDownLeft, RefreshCw } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { TelegramIcon } from './TelegramIcon';
 
 interface UnityAIChatbotProps {
   currentPrice: number;
   onOpenActivation: () => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
 interface Message {
@@ -22,8 +25,16 @@ interface Message {
 export const UnityAIChatbot: React.FC<UnityAIChatbotProps> = ({
   currentPrice,
   onOpenActivation,
+  isOpen: externalIsOpen,
+  onClose,
 }) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [internalIsOpen, setInternalIsOpen] = useState<boolean>(false);
+  const isOpen = externalIsOpen !== undefined ? externalIsOpen : internalIsOpen;
+
+  const handleClose = () => {
+    setInternalIsOpen(false);
+    if (onClose) onClose();
+  };
   const [inputText, setInputText] = useState<string>('');
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -249,39 +260,18 @@ export const UnityAIChatbot: React.FC<UnityAIChatbotProps> = ({
             href={TELEGRAM_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-full bg-gradient-to-tr from-[#0088CC] to-[#29B6F6] hover:from-[#0077B5] hover:to-[#0288D1] text-white shadow-lg shadow-[#0088CC]/30 hover:scale-108 active:scale-95 transition-all duration-200 cursor-pointer border-2 border-white"
+            className="flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#0088CC] hover:bg-[#0077B5] text-white shadow-lg shadow-[#0088CC]/30 hover:scale-108 active:scale-95 transition-all duration-200 cursor-pointer border-2 border-white"
             aria-label="Telegram চ্যানেল"
             title="Telegram চ্যানেল (@unityearning12)"
           >
-            <Send className="w-5 h-5 fill-white -translate-x-0.5 translate-y-0.5" />
+            <TelegramIcon size={24} className="w-6 h-6" />
           </a>
         </div>
-
-        {/* 3. Unity Chat Bot Launcher Button */}
-        <div className="group relative flex items-center">
-          <div className="hidden group-hover:flex absolute right-full mr-2.5 items-center whitespace-nowrap bg-[#101828] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-lg border border-[#315CF5]/40 gap-1.5 transition-all">
-            <span>Unity Chat Bot</span>
-          </div>
-
-          <button
-            onClick={() => setIsOpen(prev => !prev)}
-            className="flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#315CF5] hover:bg-[#254EDB] text-white shadow-lg shadow-[#315CF5]/30 hover:scale-108 active:scale-95 transition-all duration-200 cursor-pointer border-2 border-white"
-            aria-label="Unity Chat Bot"
-            title="Unity Chat Bot — সাহায্য নিন"
-          >
-            {isOpen ? (
-              <X className="w-5 h-5 transition-transform" />
-            ) : (
-              <Bot className="w-5 h-5 drop-shadow-xs" />
-            )}
-          </button>
-        </div>
-
       </div>
 
       {/* Interactive Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-22 md:bottom-22 right-3 md:right-6 z-50 w-[calc(100vw-24px)] sm:w-[400px] max-h-[560px] h-[78vh] bg-white rounded-2xl shadow-xl border border-[#E4E7EC] flex flex-col overflow-hidden animate-fade-in font-['Hind_Siliguri']">
+        <div className="fixed bottom-20 md:bottom-22 right-3 md:right-6 z-50 w-[calc(100vw-24px)] sm:w-[400px] max-h-[560px] h-[78vh] bg-white rounded-2xl shadow-xl border border-[#E4E7EC] flex flex-col overflow-hidden animate-fade-in font-['Hind_Siliguri']">
           
           {/* Header Bar */}
           <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white p-4 flex items-center justify-between shadow-md">
@@ -308,8 +298,8 @@ export const UnityAIChatbot: React.FC<UnityAIChatbotProps> = ({
                 <RefreshCw className="w-4 h-4" />
               </button>
               <button
-                onClick={() => setIsOpen(false)}
-                title="মিনিমাইজ করুন"
+                onClick={handleClose}
+                title="বন্ধ করুন"
                 className="p-1.5 rounded-xl hover:bg-white/15 text-blue-100 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />

@@ -93,18 +93,18 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   };
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 font-['Hind_Siliguri']">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 font-['Hind_Siliguri']">
       
       {/* Section Header */}
-      <MotionReveal distance={16} className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#315CF5] mb-2 bg-[#EEF3FF] px-3 py-1 rounded-full border border-[#D0DCFD]">
-          <BookOpen className="w-4 h-4 text-[#315CF5]" />
+      <MotionReveal distance={16} className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0056D2] bg-[#EFF6FF] px-3.5 py-1 rounded-full border border-[#BFDBFE] mb-3">
+          <BookOpen className="w-4 h-4 text-[#0056D2]" />
           <span>{COURSES_DATA.length}টি প্রফেশনাল স্কিল কোর্স ও জব ট্রেইনিং</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#101828] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F172A] tracking-tight">
           উপলব্ধ কোর্স ও লাইভ ট্রেইনিং ক্যাটালগ
         </h2>
-        <p className="text-xs sm:text-sm text-[#667085] mt-2 font-normal leading-relaxed">
+        <p className="text-xs sm:text-base text-[#475569] mt-2 font-normal leading-relaxed max-w-2xl mx-auto">
           প্রতিটি কোর্স সহজ বাংলায় হাতে-কলমে প্র্যাক্টিক্যাল মডিউল দিয়ে সাজানো। এক মেম্বারশিপেই আনলক করুন ১২টি পূর্ণাঙ্গ কোর্স।
         </p>
       </MotionReveal>
@@ -112,15 +112,15 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       {/* Filter Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 sm:mb-8">
         {/* Category Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
                 selectedCategory === cat.id
-                  ? 'bg-[#315CF5] text-white border-[#315CF5] shadow-xs'
-                  : 'bg-white hover:bg-slate-50 text-[#667085] hover:text-[#101828] border-[#E4E7EC]'
+                  ? 'bg-[#0056D2] text-white border-[#0056D2] shadow-sm'
+                  : 'bg-white hover:bg-slate-50 text-[#475569] hover:text-[#0F172A] border-[#E2E8F0]'
               }`}
             >
               {cat.label}
@@ -129,14 +129,14 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full sm:w-64">
-          <Search className="w-4 h-4 text-[#667085] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative w-full sm:w-72">
+          <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="কোর্স বা স্কিল খুঁজুন..."
-            className="w-full bg-white border border-[#E4E7EC] rounded-xl pl-9 pr-3 py-2 text-xs text-[#101828] placeholder-[#98A2B3] focus:outline-none focus:border-[#315CF5] transition-all font-medium"
+            className="w-full bg-white border border-[#E2E8F0] rounded-xl pl-9.5 pr-4 py-2.5 text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0056D2] focus:ring-2 focus:ring-[#0056D2]/20 transition-all font-medium"
           />
         </div>
       </div>
@@ -145,15 +145,15 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         
         {/* Left Column (5 Cols): Responsive Course Cards List */}
-        <div className="lg:col-span-5 space-y-3">
-          <div className="flex items-center justify-between px-1 text-xs text-[#667085] font-semibold">
+        <MotionReveal direction="left" distance={40} className="lg:col-span-5 space-y-3">
+          <div className="flex items-center justify-between px-1 text-xs text-[#64748B] font-semibold">
             <span>কোর্স সিলেক্ট করে বিস্তারিত দেখুন:</span>
             <span>{filteredCourses.length}টি কোর্স দৃশ্যমান</span>
           </div>
 
-          <div className="space-y-2.5 max-h-[720px] overflow-y-auto pr-1">
+          <div className="space-y-3 max-h-[720px] overflow-y-auto pr-1">
             {filteredCourses.length === 0 ? (
-              <div className="p-8 text-center bg-white rounded-2xl border border-[#E4E7EC] text-xs text-[#667085]">
+              <div className="p-8 text-center bg-white rounded-2xl border border-[#E2E8F0] text-xs text-[#64748B]">
                 কোন কোর্স পাওয়া যায়নি। অন্য ক্যাটাগরি বা কি-ওয়ার্ড নির্বাচন করুন।
               </div>
             ) : (
@@ -167,26 +167,26 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                       setTaskSubmitted(false);
                       setUserPracticeInput('');
                     }}
-                    className={`p-3.5 sm:p-4 rounded-2xl border transition-all cursor-pointer relative ${
+                    className={`p-4 rounded-2xl border transition-all cursor-pointer relative ${
                       isSelected
-                        ? 'bg-white border-[#315CF5] shadow-md ring-2 ring-[#315CF5]/20'
-                        : 'bg-white hover:bg-slate-50 border-[#E4E7EC] hover:border-slate-300'
+                        ? 'bg-white border-[#0056D2] shadow-md ring-2 ring-[#0056D2]/20'
+                        : 'bg-white hover:bg-slate-50 border-[#E2E8F0] hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-3 min-w-0">
-                        <span className="text-2xl sm:text-3xl p-2 rounded-xl bg-[#F6F8FC] border border-[#E4E7EC] shrink-0">
+                        <span className="text-2xl sm:text-3xl p-2.5 rounded-xl bg-[#FAFCFF] border border-[#E2E8F0] shrink-0">
                           {course.icon}
                         </span>
                         <div className="min-w-0">
-                          <h4 className="font-bold text-xs sm:text-sm text-[#101828] truncate flex items-center gap-1.5">
+                          <h4 className="font-bold text-xs sm:text-sm text-[#0F172A] truncate flex items-center gap-1.5">
                             <span>{course.titleBn}</span>
-                            <span className="text-[11px] font-normal text-[#667085]">({course.titleEn})</span>
+                            <span className="text-[11px] font-normal text-[#64748B]">({course.titleEn})</span>
                           </h4>
-                          <span className="text-[10px] font-semibold text-[#315CF5] bg-[#EEF3FF] px-2 py-0.5 rounded-md inline-block mt-1">
+                          <span className="text-[10px] font-bold text-[#0056D2] bg-[#EFF6FF] px-2 py-0.5 rounded-md inline-block mt-1">
                             {course.category}
                           </span>
-                          <p className="text-[11px] text-[#667085] mt-1.5 line-clamp-2 leading-relaxed">
+                          <p className="text-[11px] text-[#475569] mt-1.5 line-clamp-2 leading-relaxed font-normal">
                             {course.description}
                           </p>
                         </div>
@@ -194,21 +194,21 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     </div>
 
                     {/* Metadata Footer: Course Duration, Lesson Count & Seats */}
-                    <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#667085] flex-wrap gap-2">
+                    <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B] flex-wrap gap-2">
                       <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-1 text-[#101828] font-medium">
-                          <Clock className="w-3.5 h-3.5 text-[#315CF5]" />
+                        <span className="inline-flex items-center gap-1 text-[#0F172A] font-medium">
+                          <Clock className="w-3.5 h-3.5 text-[#0056D2]" />
                           <span>সময়কাল: {course.duration}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[#667085]">
+                        <span className="inline-flex items-center gap-1 text-[#64748B]">
                           <Layers className="w-3.5 h-3.5" />
                           <span>{course.lessonCount}টি লেসন</span>
                         </span>
                       </div>
 
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
                         isSelected 
-                          ? 'bg-[#315CF5] text-white' 
+                          ? 'bg-[#0056D2] text-white' 
                           : 'bg-slate-100 text-slate-700'
                       }`}>
                         {isSelected ? 'নির্বাচিত' : 'বিস্তারিত'}
@@ -219,40 +219,40 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
               })
             )}
           </div>
-        </div>
+        </MotionReveal>
 
         {/* Right Column (7 Cols): Detailed View, Curriculum & Practice Simulator */}
         <div className="lg:col-span-7">
-          <MotionReveal distance={20} className="card-premium bg-white rounded-2xl p-5 sm:p-7 border border-[#E4E7EC] space-y-5 shadow-sm">
+          <MotionReveal direction="right" distance={40} className="card-premium bg-white rounded-2xl p-5 sm:p-7 border border-[#E2E8F0] space-y-5 shadow-sm">
             
             {/* Active Course Banner */}
-            <div className="bg-gradient-to-br from-[#F8FAFC] via-[#EEF3FF]/40 to-white p-4 sm:p-5 rounded-2xl border border-[#D0DCFD]">
+            <div className="bg-gradient-to-br from-[#FAFCFF] via-[#EFF6FF]/50 to-white p-5 rounded-2xl border border-[#BFDBFE]">
               <div className="flex items-start justify-between gap-3 flex-wrap sm:flex-nowrap">
                 <div className="flex items-center gap-3.5">
-                  <span className="text-3xl sm:text-4xl p-2.5 bg-white rounded-2xl border border-[#E4E7EC] shadow-2xs shrink-0">
+                  <span className="text-3xl sm:text-4xl p-2.5 bg-white rounded-2xl border border-[#E2E8F0] shadow-2xs shrink-0">
                     {activeCourse.icon}
                   </span>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#315CF5] bg-[#EEF3FF] px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0056D2] bg-[#EFF6FF] px-2.5 py-0.5 rounded-md">
                       {activeCourse.category}
                     </span>
-                    <h3 className="text-lg sm:text-xl font-black text-[#101828] mt-1 flex items-center gap-2">
+                    <h3 className="text-lg sm:text-xl font-black text-[#0F172A] mt-1 flex items-center gap-2">
                       {activeCourse.titleBn}
-                      <span className="text-xs text-[#667085] font-semibold">({activeCourse.titleEn})</span>
+                      <span className="text-xs text-[#64748B] font-semibold">({activeCourse.titleEn})</span>
                     </h3>
-                    <div className="text-xs text-[#079669] font-bold mt-1 flex items-center gap-1.5">
-                      <TrendingUp className="w-3.5 h-3.5 text-[#079669]" />
+                    <div className="text-xs text-[#059669] font-bold mt-1 flex items-center gap-1.5">
+                      <TrendingUp className="w-3.5 h-3.5 text-[#059669]" />
                       <span>দৈনিক সম্ভাব্য ইনকাম: <strong>{activeCourse.dailyEarningEst}</strong></span>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex sm:flex-col items-end gap-1.5 shrink-0 text-right">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#101828] bg-white px-2.5 py-1 rounded-xl border border-[#E4E7EC]">
-                    <Clock className="w-3.5 h-3.5 text-[#315CF5]" />
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F172A] bg-white px-3 py-1 rounded-xl border border-[#E2E8F0]">
+                    <Clock className="w-3.5 h-3.5 text-[#0056D2]" />
                     <span>কোর্স সময়কাল: {activeCourse.duration}</span>
                   </span>
-                  <span className="text-[11px] text-[#667085] font-semibold">
+                  <span className="text-[11px] text-[#64748B] font-semibold">
                     মোট {activeCourse.lessonCount}টি প্র্যাক্টিক্যাল ক্লাস
                   </span>
                 </div>
@@ -261,8 +261,8 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
             {/* Course Description */}
             <div>
-              <h4 className="text-xs font-bold text-[#667085] uppercase tracking-wider mb-1.5">কোর্স ওভারভিউ:</h4>
-              <p className="text-xs sm:text-sm text-[#475467] leading-relaxed font-normal">
+              <h4 className="text-xs font-bold text-[#64748B] uppercase tracking-wider mb-1.5">কোর্স ওভারভিউ:</h4>
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
                 {activeCourse.description}
               </p>
             </div>
@@ -270,21 +270,21 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             {/* Curriculum Modules */}
             <div>
               <div className="flex items-center justify-between mb-2.5">
-                <h4 className="text-xs font-bold text-[#667085] uppercase tracking-wider">
+                <h4 className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
                   কোর্স মডিউল ও প্র্যাক্টিক্যাল সিলেবাস:
                 </h4>
-                <span className="text-[11px] text-[#315CF5] font-bold">
+                <span className="text-[11px] text-[#0056D2] font-bold">
                   {activeCourse.modules.length}টি প্রধান অধ্যায়
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {activeCourse.modules.map((mod, idx) => (
                   <div 
                     key={idx} 
-                    className="bg-[#F8FAFC] p-3 rounded-xl border border-[#E4E7EC] flex items-start gap-2.5 text-xs text-[#101828] hover:border-[#315CF5]/40 transition-colors"
+                    className="bg-[#FAFCFF] p-3 rounded-xl border border-[#E2E8F0] flex items-start gap-2.5 text-xs text-[#0F172A] hover:border-[#0056D2]/40 transition-colors"
                   >
-                    <CheckCircle className="w-4 h-4 text-[#079669] shrink-0 mt-0.5" />
+                    <CheckCircle className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                     <span className="font-semibold leading-snug">{mod}</span>
                   </div>
                 ))}
@@ -292,25 +292,25 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             </div>
 
             {/* Interactive Demo Task Practice Simulator */}
-            <div className="bg-[#F8FAFC] p-4 sm:p-5 rounded-2xl border border-[#E4E7EC]">
+            <div className="bg-[#FAFCFF] p-4 sm:p-5 rounded-2xl border border-[#E2E8F0]">
               <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
-                <span className="text-xs font-bold text-[#315CF5] flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#315CF5]" />
+                <span className="text-xs font-bold text-[#0056D2] flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-[#0056D2]" />
                   <span>ডেমো প্র্যাকটিস টাস্ক সিমুলেটর: {activeCourse.sampleTask.title}</span>
                 </span>
-                <span className="text-[10px] text-[#079669] font-bold bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 rounded-md">
+                <span className="text-[10px] text-[#059669] font-bold bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 rounded-md">
                   লাইভ টেস্ট
                 </span>
               </div>
 
-              <p className="text-xs text-[#667085] mb-3 font-medium leading-relaxed">
+              <p className="text-xs text-[#64748B] mb-3 font-medium leading-relaxed">
                 {activeCourse.sampleTask.description}
               </p>
 
               {taskSubmitted ? (
                 <div className="bg-[#ECFDF5] p-3.5 sm:p-4 rounded-xl border border-[#A7F3D0] text-[#065F46] text-xs flex flex-col sm:flex-row items-center justify-between gap-3 animate-fade-in">
                   <div className="flex items-center gap-2">
-                    <CheckCircle className="w-5 h-5 text-[#079669] shrink-0" />
+                    <CheckCircle className="w-5 h-5 text-[#059669] shrink-0" />
                     <span>
                       <strong>চমৎকার পারফরম্যান্স!</strong> আপনার ডেমো টাস্কটি সফলভাবে যাচাই করা হয়েছে। ({activeCourse.sampleTask.reward})
                     </span>
@@ -330,11 +330,11 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     value={userPracticeInput}
                     onChange={(e) => setUserPracticeInput(e.target.value)}
                     placeholder={activeCourse.sampleTask.placeholder}
-                    className="w-full bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#101828] placeholder-[#98A2B3] focus:outline-none focus:border-[#315CF5] transition-all font-medium border border-[#E4E7EC]"
+                    className="w-full bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0F172A] placeholder-[#94A3B8] focus:outline-none focus:border-[#0056D2] transition-all font-medium border border-[#E2E8F0]"
                   />
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-[11px] text-[#667085]">
-                      টাস্ক রিওয়ার্ড: <strong className="text-[#079669]">{activeCourse.sampleTask.reward}</strong>
+                    <span className="text-[11px] text-[#64748B]">
+                      টাস্ক রিওয়ার্ড: <strong className="text-[#059669]">{activeCourse.sampleTask.reward}</strong>
                     </span>
                     <button
                       type="submit"
@@ -350,18 +350,18 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             </div>
 
             {/* Bottom Callout CTA with Total Seats & Price Note */}
-            <div className="bg-gradient-to-r from-[#EEF3FF] via-white to-[#EEF3FF] rounded-2xl p-4 sm:p-5 border border-[#D0DCFD] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-[#EFF6FF] via-white to-[#EFF6FF] rounded-2xl p-4 sm:p-5 border border-[#BFDBFE] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="text-sm font-bold text-[#101828]">
+                  <h4 className="text-sm font-bold text-[#0F172A]">
                     এই কোর্স সহ ১২টি পূর্ণাঙ্গ কোর্স আনলক করুন
                   </h4>
-                  <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200 font-mono">
+                  <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200 font-mono">
                     Total Seats: {availableSeats}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#667085] font-normal mt-1">
-                  এককালীন মাত্র <strong className="text-[#315CF5] font-bold">৳{currentPrice}</strong> টাকা এডমিশন ফি দিয়ে আজীবন সব ক্লাসের অ্যাক্সেস নিন।
+                <p className="text-[11px] text-[#64748B] font-normal mt-1">
+                  এককালীন মাত্র <strong className="text-[#0056D2] font-bold">৳{currentPrice}</strong> টাকা এডমিশন ফি দিয়ে আজীবন সব ক্লাসের অ্যাক্সেস নিন।
                 </p>
               </div>
 

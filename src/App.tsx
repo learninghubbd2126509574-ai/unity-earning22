@@ -12,6 +12,7 @@ import { AdminModal } from './components/AdminModal';
 import { UnityAIChatbot } from './components/UnityAIChatbot';
 import { Lock, Send, ShieldCheck, CheckCircle2, Sparkles, BookOpen, MessageSquare, Calculator, HelpCircle } from 'lucide-react';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
+import { TelegramIcon } from './components/TelegramIcon';
 import { loadPricingSettings, savePricingSettings, calculateEffectivePrice, PricingSettings, DEFAULT_VIDEO_URL, DEFAULT_NAGAD_NUMBER, DEFAULT_UPAY_NUMBER } from './utils/pricing';
 import { subscribeToPricingSettings } from './lib/firebase';
 
@@ -19,6 +20,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('card');
   const [isActivationOpen, setIsActivationOpen] = useState<boolean>(false);
   const [isAdminOpen, setIsAdminOpen] = useState<boolean>(false);
+  const [isChatbotOpen, setIsChatbotOpen] = useState<boolean>(false);
   const [selectedCourseId, setSelectedCourseId] = useState<string | undefined>(undefined);
 
   // Initialize price, available seats, video URL & payment numbers from settings
@@ -213,6 +215,7 @@ export default function App() {
             {/* 5. FAQ Section */}
             <FAQSection 
               onOpenActivation={() => setIsActivationOpen(true)} 
+              onOpenChatbot={() => setIsChatbotOpen(true)}
               currentPrice={currentPrice}
             />
           </div>
@@ -248,6 +251,7 @@ export default function App() {
           <div className="py-4 sm:py-6">
             <FAQSection 
               onOpenActivation={() => setIsActivationOpen(true)} 
+              onOpenChatbot={() => setIsChatbotOpen(true)}
               currentPrice={currentPrice}
             />
           </div>
@@ -302,7 +306,7 @@ export default function App() {
                   className="btn-telegram h-8 px-3 text-xs font-bold"
                   title="টেলিগ্রাম চ্যানেল"
                 >
-                  <Send className="w-3.5 h-3.5" />
+                  <TelegramIcon size={14} className="w-3.5 h-3.5" />
                   <span>Telegram</span>
                 </a>
 
@@ -552,6 +556,8 @@ export default function App() {
 
       {/* Floating Unity AI Assistant Chatbot */}
       <UnityAIChatbot
+        isOpen={isChatbotOpen}
+        onClose={() => setIsChatbotOpen(false)}
         currentPrice={currentPrice}
         onOpenActivation={() => setIsActivationOpen(true)}
       />

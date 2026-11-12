@@ -2,19 +2,20 @@
 
 @layer base {
   :root {
-    --brand-blue: #315CF5;
-    --brand-navy: #101828;
-    --brand-emerald: #079669;
-    --brand-bg: #F6F8FC;
-    --brand-secondary: #667085;
-    --brand-border: #E4E7EC;
-    --brand-accent-blue: #EEF3FF;
+    --brand-blue: #0056D2;
+    --brand-blue-hover: #00419E;
+    --brand-navy: #0F172A;
+    --brand-emerald: #059669;
+    --brand-bg: #FAFCFF;
+    --brand-secondary: #475569;
+    --brand-border: #E2E8F0;
+    --brand-accent-blue: #EFF6FF;
   }
 
   body {
     font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #F6F8FC;
-    color: #101828;
+    background-color: #FAFCFF;
+    color: #0F172A;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -22,73 +23,122 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: #101828;
+    color: #0F172A;
   }
 }
 
-/* Tabular Numerals for accurate time, currency & seat figures */
+/* Background Subtle Grid Texture for Coursera / Tech Vibe */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(226, 232, 240, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.4) 1px, transparent 1px);
+}
+
+/* Tabular Numerals for accurate countdown, currency & seats */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Button & Card Utilities */
+/* Subtle Soft Neumorphic & Elevated Card Utilities */
 .card-premium {
   background-color: #FFFFFF;
-  border: 1px solid #E4E7EC;
-  border-radius: 1rem;
-  box-shadow: 0 1px 3px 0 rgba(16, 24, 40, 0.04), 0 1px 2px -1px rgba(16, 24, 40, 0.04);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 1.5rem;
+  box-shadow: 
+    6px 6px 18px rgba(15, 23, 42, 0.05),
+    -6px -6px 18px rgba(255, 255, 255, 0.9);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-premium:hover {
-  border-color: #D0D5DD;
-  box-shadow: 0 4px 12px -2px rgba(16, 24, 40, 0.06), 0 2px 4px -2px rgba(16, 24, 40, 0.04);
+  border-color: #CBD5E1;
+  box-shadow: 
+    10px 10px 25px rgba(15, 23, 42, 0.08),
+    -10px -10px 25px rgba(255, 255, 255, 1);
 }
 
-/* Primary Action Button (#315CF5) */
+/* Soft Neumorphic Card Surface */
+.neumorphic-card {
+  background-color: #F4F7FC;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1.5rem;
+  box-shadow: 
+    8px 8px 20px rgba(166, 180, 200, 0.35),
+    -8px -8px 20px rgba(255, 255, 255, 0.9);
+}
+
+/* Soft Neumorphic Inset Surface */
+.neumorphic-inset {
+  background-color: #EBF1FA;
+  box-shadow: 
+    inset 3px 3px 6px rgba(166, 180, 200, 0.4),
+    inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+}
+
+/* Dark Soft Neumorphic Timer Box */
+.neumorphic-timer-dark {
+  background: linear-gradient(145deg, #0F172A, #1E293B);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  box-shadow: 
+    inset 1px 1px 3px rgba(255, 255, 255, 0.15),
+    6px 6px 20px rgba(15, 23, 42, 0.35),
+    -4px -4px 14px rgba(255, 255, 255, 0.03);
+}
+
+.neumorphic-timer-tile {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  box-shadow: 
+    inset 2px 2px 5px rgba(0, 0, 0, 0.4),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+}
+
+/* Primary Coursera Blue Button */
 .btn-primary {
-  background-color: #315CF5;
+  background: linear-gradient(135deg, #0056D2 0%, #1E40AF 100%);
   color: #FFFFFF;
   font-weight: 700;
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px 0 rgba(0, 86, 210, 0.25);
 }
 
 .btn-primary:hover {
-  background-color: #254EDB;
-  box-shadow: 0 4px 8px -2px rgba(49, 92, 245, 0.25);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #00419E 0%, #1D4ED8 100%);
+  box-shadow: 0 8px 20px 0 rgba(0, 86, 210, 0.35);
+  transform: translateY(-1.5px);
 }
 
 .btn-primary:active {
-  background-color: #1D3DB8;
   transform: translateY(0);
 }
 
-/* Secondary Button (#FFFFFF / Border #E4E7EC) */
+/* Secondary Crisp Outline Button */
 .btn-secondary {
   background-color: #FFFFFF;
-  color: #101828;
+  color: #0F172A;
   font-weight: 600;
-  border: 1px solid #E4E7EC;
-  border-radius: 0.75rem;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.875rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.03);
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
 }
 
 .btn-secondary:hover {
   background-color: #F8FAFC;
-  border-color: #D0D5DD;
-  color: #101828;
+  border-color: #CBD5E1;
+  color: #0056D2;
   transform: translateY(-1px);
 }
 
@@ -97,38 +147,37 @@
   transform: translateY(0);
 }
 
-/* Emerald Support Button (#079669) */
+/* Emerald Green Trust Button */
 .btn-emerald {
-  background-color: #079669;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
   color: #FFFFFF;
   font-weight: 700;
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+  box-shadow: 0 4px 12px 0 rgba(5, 150, 105, 0.22);
 }
 
 .btn-emerald:hover {
-  background-color: #067A55;
-  box-shadow: 0 4px 8px -2px rgba(7, 150, 105, 0.25);
+  background: linear-gradient(135deg, #047857 0%, #065F46 100%);
+  box-shadow: 0 6px 16px 0 rgba(5, 150, 105, 0.3);
   transform: translateY(-1px);
 }
 
 .btn-emerald:active {
-  background-color: #045D40;
   transform: translateY(0);
 }
 
 /* Telegram CTA Button */
 .btn-telegram {
-  background-color: #EEF3FF;
-  color: #315CF5;
+  background-color: #EFF6FF;
+  color: #0056D2;
   font-weight: 700;
-  border: 1px solid #D0DCFD;
-  border-radius: 0.75rem;
+  border: 1px solid #BFDBFE;
+  border-radius: 0.875rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -137,9 +186,9 @@
 }
 
 .btn-telegram:hover {
-  background-color: #315CF5;
+  background-color: #0056D2;
   color: #FFFFFF;
-  border-color: #315CF5;
+  border-color: #0056D2;
   transform: translateY(-1px);
 }
 
@@ -158,14 +207,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F6F8FC;
+  background: #F8FAFC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D0D5DD;
+  background: #CBD5E1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #98A2B3;
+  background: #94A3B8;
 }
 
 .no-scrollbar::-webkit-scrollbar {

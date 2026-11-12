@@ -36,46 +36,46 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
   const monthlyIncome = dailyIncome * 26; // 26 working days
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14 font-['Hind_Siliguri']">
-      <MotionReveal distance={20} className="card-premium bg-white rounded-2xl p-6 sm:p-8 border border-[#E4E7EC]">
+    <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16 font-['Hind_Siliguri']">
+      <MotionReveal distance={20} className="card-premium bg-white rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] shadow-md">
         
-        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E4E7EC]">
-          <div className="w-11 h-11 rounded-xl bg-[#EEF3FF] flex items-center justify-center text-[#315CF5]">
-            <Calculator className="w-5 h-5" />
+        <div className="flex items-center gap-3.5 mb-8 pb-5 border-b border-[#E2E8F0]">
+          <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#0056D2]">
+            <Calculator className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#101828] tracking-tight">ইনকাম ক্যালকুলেটর</h2>
-            <p className="text-xs sm:text-sm text-[#667085] font-normal leading-relaxed">
-              দৈনিক কাজের সময় নির্ধারণ করে আনুমানিক মাসিক উপার্জন হিসাব করুন
+            <h2 className="text-xl sm:text-3xl font-black text-[#0F172A] tracking-tight">আয় ও উপার্জন ক্যালকুলেটর</h2>
+            <p className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed">
+              দৈনিক কাজের সময় নির্ধারণ করে আনুমানিক সম্ভাব্য মাসিক উপার্জন হিসাব করুন
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           
           {/* Controls Column */}
-          <div className="md:col-span-7 space-y-5">
+          <div className="md:col-span-7 space-y-6">
             
             {/* Skill Selector */}
             <div>
-              <label className="block text-xs font-bold text-[#667085] mb-2 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-[#64748B] mb-2.5 uppercase tracking-wider">
                 ১. কাজ / স্কিল নির্বাচন করুন:
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {(Object.keys(rates) as Array<keyof typeof rates>).map((key) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setSelectedSkill(key)}
-                    className={`p-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer border ${
+                    className={`p-3 rounded-xl text-xs font-bold text-left transition-all cursor-pointer border ${
                       selectedSkill === key
-                        ? 'bg-[#315CF5] text-white border-[#315CF5] shadow-xs'
-                        : 'bg-[#F6F8FC] hover:bg-white text-[#101828] border-[#E4E7EC]'
+                        ? 'bg-[#0056D2] text-white border-[#0056D2] shadow-sm ring-2 ring-[#0056D2]/20'
+                        : 'bg-[#FAFCFF] hover:bg-white text-[#0F172A] border-[#E2E8F0] hover:border-[#CBD5E1]'
                     }`}
                   >
                     <div>{rates[key].name}</div>
-                    <div className={`text-[10px] font-normal mt-0.5 ${
-                      selectedSkill === key ? 'text-white/80' : 'text-[#667085]'
+                    <div className={`text-[10px] font-medium mt-0.5 ${
+                      selectedSkill === key ? 'text-white/80' : 'text-[#64748B]'
                     }`}>
                       {rates[key].complexity}
                     </div>
@@ -85,13 +85,13 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
             </div>
 
             {/* Daily Hours Slider */}
-            <div className="bg-[#F6F8FC] p-4 rounded-xl border border-[#E4E7EC]">
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-bold text-[#101828] flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#315CF5]" />
+            <div className="bg-[#FAFCFF] p-5 rounded-2xl border border-[#E2E8F0]">
+              <div className="flex items-center justify-between mb-3">
+                <label className="text-xs font-bold text-[#0F172A] flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-[#0056D2]" />
                   <span>২. দৈনিক কাজের সময়:</span>
                 </label>
-                <span className="text-xs font-bold text-[#315CF5] bg-white px-2.5 py-0.5 rounded-lg border border-[#E4E7EC]">
+                <span className="text-xs font-bold text-[#0056D2] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0] shadow-2xs font-mono">
                   {dailyHours} ঘণ্টা / দিন
                 </span>
               </div>
@@ -103,9 +103,9 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
                 step="1"
                 value={dailyHours}
                 onChange={(e) => setDailyHours(Number(e.target.value))}
-                className="w-full accent-[#315CF5] cursor-pointer h-2 bg-[#E4E7EC] rounded-lg my-2"
+                className="w-full accent-[#0056D2] cursor-pointer h-2 bg-[#E2E8F0] rounded-lg my-2"
               />
-              <div className="flex justify-between text-[10px] text-[#667085] mt-1 font-mono">
+              <div className="flex justify-between text-[10px] text-[#64748B] mt-1 font-mono font-bold">
                 <span>১ ঘণ্টা</span>
                 <span>২ ঘণ্টা</span>
                 <span>৪ ঘণ্টা</span>
@@ -117,29 +117,29 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
           </div>
 
           {/* Results Display Column */}
-          <div className="md:col-span-5 bg-[#F6F8FC] p-5 sm:p-6 rounded-2xl border border-[#E4E7EC] flex flex-col justify-between">
+          <div className="md:col-span-5 bg-[#FAFCFF] p-6 sm:p-7 rounded-2xl border border-[#E2E8F0] flex flex-col justify-between">
             <div>
-              <div className="text-xs font-bold text-[#667085] uppercase tracking-wider mb-3">
+              <div className="text-xs font-bold text-[#64748B] uppercase tracking-wider mb-3">
                 আনুমানিক আয় হিসাব:
               </div>
 
               <div className="space-y-3">
-                <div className="bg-white p-3.5 rounded-xl border border-[#E4E7EC]">
-                  <span className="text-[11px] text-[#667085] font-normal block">দৈনিক সম্ভাব্য আয়:</span>
-                  <div className="text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] text-[#101828] mt-0.5">
-                    ৳ {dailyIncome.toLocaleString('bn-BD')} <span className="text-xs font-normal text-[#667085]">টাকা</span>
+                <div className="bg-white p-4 rounded-xl border border-[#E2E8F0]">
+                  <span className="text-[11px] text-[#64748B] font-medium block">দৈনিক সম্ভাব্য আয়:</span>
+                  <div className="text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] text-[#0F172A] mt-0.5">
+                    ৳ {dailyIncome.toLocaleString('bn-BD')} <span className="text-xs font-normal text-[#64748B]">টাকা</span>
                   </div>
                 </div>
 
-                <div className="bg-white p-3.5 rounded-xl border border-[#A7F3D0]">
-                  <span className="text-[11px] text-[#079669] font-semibold block">মাসিক আনুমানিক উপার্জন:</span>
-                  <div className="text-2xl font-extrabold font-['Plus_Jakarta_Sans',sans-serif] text-[#079669] mt-0.5">
-                    ৳ {monthlyIncome.toLocaleString('bn-BD')} <span className="text-xs font-normal text-[#079669]">টাকা / মাস</span>
+                <div className="bg-white p-4 rounded-xl border border-[#A7F3D0]">
+                  <span className="text-[11px] text-[#059669] font-bold block">মাসিক আনুমানিক উপার্জন:</span>
+                  <div className="text-2xl font-black font-['Plus_Jakarta_Sans',sans-serif] text-[#059669] mt-0.5">
+                    ৳ {monthlyIncome.toLocaleString('bn-BD')} <span className="text-xs font-normal text-[#059669]">টাকা / মাস</span>
                   </div>
                 </div>
 
-                <div className="bg-[#ECFDF5] p-2.5 rounded-xl border border-[#A7F3D0] text-[#065F46] text-xs flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#079669] shrink-0" />
+                <div className="bg-[#ECFDF5] p-3 rounded-xl border border-[#A7F3D0] text-[#065F46] text-xs flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#059669] shrink-0" />
                   <div className="font-normal">
                     <span>আইডি এক্টিভ করলেই নিশ্চিত <strong>৳ ৩০০ ক্যাশব্যাক</strong> পাবেন!</span>
                   </div>
@@ -149,7 +149,7 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
 
             <button
               onClick={onOpenActivation}
-              className="btn-primary w-full h-11 mt-4 text-xs sm:text-sm font-bold cursor-pointer"
+              className="btn-primary w-full h-12 mt-6 text-xs sm:text-sm font-bold cursor-pointer"
             >
               <span>{currentPrice} টাকায় মেম্বারশিপ নিন</span>
               <ArrowRight className="w-4 h-4 ml-1" />

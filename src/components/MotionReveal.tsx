@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 interface MotionRevealProps {
   children: React.ReactNode;
   delay?: number;
-  direction?: 'up' | 'none';
+  direction?: 'up' | 'down' | 'left' | 'right' | 'none';
   className?: string;
   distance?: number;
 }
@@ -12,9 +12,9 @@ interface MotionRevealProps {
 export const MotionReveal: React.FC<MotionRevealProps> = ({
   children,
   delay = 0,
-  direction = 'up',
+  direction = 'left',
   className = '',
-  distance = 20,
+  distance = 30,
 }) => {
   const prefersReduced = useReducedMotion();
 
@@ -22,19 +22,28 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
     return <div className={className}>{children}</div>;
   }
 
+  const getInitialProps = () => {
+    switch (direction) {
+      case 'up': return { opacity: 0, y: distance, x: 0 };
+      case 'down': return { opacity: 0, y: -distance, x: 0 };
+      case 'left': return { opacity: 0, x: -distance, y: 0 };
+      case 'right': return { opacity: 0, x: distance, y: 0 };
+      case 'none': return { opacity: 0, x: 0, y: 0 };
+      default: return { opacity: 0, x: -distance, y: 0 };
+    }
+  };
+
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y: direction === 'up' ? distance : 0,
-      }}
+      initial={getInitialProps()}
       whileInView={{
         opacity: 1,
+        x: 0,
         y: 0,
       }}
-      viewport={{ once: true, margin: '-24px' }}
+      viewport={{ once: true, margin: '-40px' }}
       transition={{
-        duration: 0.5,
+        duration: 0.7,
         ease: [0.16, 1, 0.3, 1],
         delay,
       }}
