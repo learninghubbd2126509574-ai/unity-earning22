@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, GraduationCap, ShieldCheck, Layers, Award, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GraduationCap, ShieldCheck, Layers, Award, CheckCircle2 } from 'lucide-react';
 
 interface OfferPosterCarouselProps {
   onPosterClick?: (e: React.MouseEvent<HTMLElement>) => void;
@@ -8,59 +8,75 @@ interface OfferPosterCarouselProps {
 
 interface PosterSlide {
   id: string;
+  step: string;
   title: string;
   subtitle: string;
-  type: 'image' | 'custom-activate' | 'custom-lifetime';
+  type: 'image' | 'custom-lifetime';
   src?: string;
 }
 
 const POSTER_SLIDES: PosterSlide[] = [
   {
-    id: 'activate-55',
-    title: '55% OFF — Activate Your Account',
-    subtitle: 'Limited Time Admission Opportunity · Unity Earning',
-    type: 'custom-activate',
-  },
-  {
-    id: 'skills-catalog',
-    title: '12+ Practical Digital Skill Courses',
-    subtitle: '55% OFF Admission · Unity Earning',
+    id: 'admission-offer',
+    step: '01',
+    title: '55% OFF — Special Admission Offer',
+    subtitle: 'Limited Time Membership Enrollment · Unity Earning',
     type: 'image',
-    src: '/src/assets/images/unity_offer_skills_catalog_1795980591354.jpg',
+    src: '/src/assets/images/poster_01_admission_offer_1795982158099.jpg',
   },
   {
-    id: 'lifetime-access',
-    title: 'Lifetime All-In-One Access',
-    subtitle: '55% Special Discount · Unity Earning',
-    type: 'custom-lifetime',
+    id: 'digital-skills',
+    step: '02',
+    title: '12+ Practical Skill Courses',
+    subtitle: 'Design · Marketing · Data Entry · Content',
+    type: 'image',
+    src: '/src/assets/images/poster_02_digital_skills_1795982159631.jpg',
+  },
+  {
+    id: 'mobile-freedom',
+    step: '03',
+    title: 'Mobile-Friendly Learning Anywhere',
+    subtitle: 'Learn & Complete Daily Tasks from Your Phone',
+    type: 'image',
+    src: '/src/assets/images/poster_03_mobile_freedom_1795982160384.jpg',
+  },
+  {
+    id: 'creative-studio',
+    step: '04',
+    title: 'Video, Graphics & Content Studio',
+    subtitle: 'Hands-On Practical Project Training',
+    type: 'image',
+    src: '/src/assets/images/poster_04_creative_studio_1795982160863.jpg',
   },
   {
     id: 'mentor-support',
+    step: '05',
     title: '24/7 Dedicated Mentor Support',
-    subtitle: 'Unlock 55% Discount Today · Unity Earning',
+    subtitle: 'Personal Career Guidance for Every Learner',
     type: 'image',
-    src: '/src/assets/images/unity_offer_mentor_support_1795980590508.jpg',
+    src: '/src/assets/images/poster_05_mentor_support_1795982160887.jpg',
   },
   {
-    id: 'company-overview',
-    title: 'Unity Earning E-Learning Platform',
-    subtitle: 'Practical IT Skills & Career Hub',
+    id: 'career-community',
+    step: '06',
+    title: '63,000+ Learners Community',
+    subtitle: 'Trusted E-Learning Hub & Career Network',
     type: 'image',
-    src: '/src/assets/images/unity_company_overview_1795980589741.jpg',
+    src: '/src/assets/images/poster_06_career_community_1795982162464.jpg',
   },
   {
-    id: 'company-vision',
-    title: 'Unity Earning Global Campus',
-    subtitle: '63,000+ Learners Building Digital Careers',
-    type: 'image',
-    src: '/src/assets/images/unity_company_vision_1795980591321.jpg',
+    id: 'lifetime-membership',
+    step: '07',
+    title: 'Lifetime All-In-One Membership',
+    subtitle: 'One Admission · Unlimited Course Updates · Unity Earning',
+    type: 'custom-lifetime',
   },
 ];
 
 const slideVariants = {
   enter: (dir: number) => ({
     x: dir > 0 ? '100%' : '-100%',
-    opacity: 0.92,
+    opacity: 0.94,
   }),
   center: {
     x: '0%',
@@ -68,7 +84,7 @@ const slideVariants = {
   },
   exit: (dir: number) => ({
     x: dir > 0 ? '-100%' : '100%',
-    opacity: 0.92,
+    opacity: 0.94,
   }),
 };
 
@@ -88,7 +104,7 @@ export const OfferPosterCarousel: React.FC<OfferPosterCarouselProps> = ({ onPost
     setCurrentIndex((prev) => (prev - 1 + POSTER_SLIDES.length) % POSTER_SLIDES.length);
   }, []);
 
-  // Auto-scroll right-to-left every 2.5 seconds (2-3 seconds per poster)
+  // Auto-scroll right-to-left every 2.5 seconds
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
@@ -100,77 +116,49 @@ export const OfferPosterCarousel: React.FC<OfferPosterCarouselProps> = ({ onPost
   const currentSlide = POSTER_SLIDES[currentIndex];
 
   const renderSlideContent = (slide: PosterSlide) => {
-    if (slide.type === 'custom-activate') {
-      return (
-        <div className="w-full h-full bg-gradient-to-br from-[#071330] via-[#0B2559] to-[#0056D2] text-white relative overflow-hidden flex items-center justify-between px-4 sm:px-7 py-3 select-none font-['Plus_Jakarta_Sans',sans-serif]">
-          <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-[#2563EB]/30 blur-2xl pointer-events-none" />
-          <div className="absolute inset-0 opacity-10 pointer-events-none bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:24px_24px]" />
-
-          <div className="relative z-10 max-w-[62%] space-y-1 sm:space-y-1.5">
-            <div className="text-[9px] sm:text-[11px] font-extrabold tracking-[0.16em] text-blue-200 uppercase">
-              UNITY EARNING
-            </div>
-            <div className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-none text-white">
-              55% OFF
-            </div>
-            <div className="text-xs sm:text-lg font-extrabold tracking-tight leading-tight text-amber-300">
-              ACTIVATE YOUR ACCOUNT
-            </div>
-            <p className="text-[9px] sm:text-[11px] font-semibold text-slate-200 tracking-wide uppercase pt-0.5">
-              LIMITED TIME ADMISSION OPPORTUNITY
-            </p>
-          </div>
-
-          <div className="relative z-10 flex flex-col gap-1.5 w-[35%] bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-2.5 sm:p-3">
-            <div className="flex items-center justify-between text-[9px] font-bold text-blue-100 border-b border-white/15 pb-1">
-              <span>LEARNING HUB</span>
-              <span>ACTIVE</span>
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-semibold text-white">
-                <GraduationCap className="w-3 h-3 text-amber-300 shrink-0" />
-                <span className="truncate">12+ Skill Tracks</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-semibold text-white">
-                <ShieldCheck className="w-3 h-3 text-emerald-300 shrink-0" />
-                <span className="truncate">Verified Access</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-semibold text-white">
-                <Award className="w-3 h-3 text-blue-200 shrink-0" />
-                <span className="truncate">24/7 Mentorship</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
     if (slide.type === 'custom-lifetime') {
       return (
-        <div className="w-full h-full bg-[#FFFFFF] text-[#0F172A] relative overflow-hidden grid grid-cols-12 select-none font-['Plus_Jakarta_Sans',sans-serif]">
-          <div className="col-span-7 p-4 sm:p-6 flex flex-col justify-center relative border-r border-slate-100">
-            <div className="text-[9px] sm:text-[11px] font-extrabold tracking-[0.14em] text-[#0056D2] uppercase mb-1">
+        <div className="w-full h-full bg-[#FAFCFF] text-[#0F172A] relative overflow-hidden grid grid-cols-12 select-none font-['Plus_Jakarta_Sans',sans-serif]">
+          {/* Left Editorial Typographic Canvas */}
+          <div className="col-span-7 px-3.5 sm:px-6 py-3 flex flex-col justify-center bg-white border-r border-slate-200">
+            <div className="text-[8px] sm:text-[10px] font-bold tracking-[0.16em] text-[#0056D2] uppercase">
               UNITY EARNING PLATFORM
             </div>
-            <h4 className="text-sm sm:text-xl font-extrabold tracking-tight leading-tight text-[#0F172A]">
+            <h4 className="text-xs sm:text-lg font-extrabold tracking-tight leading-[1.15] text-[#0F172A] mt-1">
               LIFETIME ALL-IN-ONE ACCESS
             </h4>
-            <p className="text-[9px] sm:text-[11px] text-slate-600 font-medium mt-1.5 leading-snug">
-              Full curriculum access, mobile-friendly lessons & continuous career updates.
-            </p>
+            <div className="mt-2 sm:mt-3 grid grid-cols-2 gap-x-2 gap-y-1 text-[8px] sm:text-[10px] font-semibold text-slate-700">
+              <div className="flex items-center gap-1 truncate">
+                <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#059669] shrink-0" />
+                <span className="truncate">12+ Skill Courses</span>
+              </div>
+              <div className="flex items-center gap-1 truncate">
+                <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#059669] shrink-0" />
+                <span className="truncate">Free Updates</span>
+              </div>
+              <div className="flex items-center gap-1 truncate">
+                <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#059669] shrink-0" />
+                <span className="truncate">24/7 Mentorship</span>
+              </div>
+              <div className="flex items-center gap-1 truncate">
+                <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#059669] shrink-0" />
+                <span className="truncate">Verified ID Access</span>
+              </div>
+            </div>
           </div>
 
-          <div className="col-span-5 bg-gradient-to-br from-[#0056D2] to-[#1E40AF] text-white p-3 sm:p-5 flex flex-col items-center justify-center text-center relative">
-            <div className="text-xl sm:text-3xl font-extrabold tracking-tight leading-none">
+          {/* Right Royal Cobalt Pass Block */}
+          <div className="col-span-5 bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#0056D2] text-white px-3 sm:px-5 py-3 flex flex-col items-center justify-center text-center relative">
+            <div className="text-xl sm:text-3xl font-extrabold tracking-tight leading-none text-white">
               55% OFF
             </div>
-            <div className="text-[9px] sm:text-[11px] font-bold tracking-widest uppercase text-blue-100 mt-1">
-              SPECIAL DISCOUNT
+            <div className="text-[8px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-amber-300 mt-1">
+              LIFETIME PASS
             </div>
-            <div className="mt-2.5 pt-2 border-t border-white/20 w-full flex items-center justify-center gap-2.5 text-blue-100">
-              <Layers className="w-3.5 h-3.5" />
-              <Sparkles className="w-3.5 h-3.5" />
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <div className="mt-2.5 pt-2 border-t border-white/20 w-full flex items-center justify-center gap-3 text-blue-100">
+              <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </div>
           </div>
         </div>
@@ -192,7 +180,7 @@ export const OfferPosterCarousel: React.FC<OfferPosterCarouselProps> = ({ onPost
     return (
       <div className="w-full h-full bg-gradient-to-br from-[#0F172A] to-[#0056D2] text-white flex flex-col items-center justify-center p-4 text-center font-['Plus_Jakarta_Sans',sans-serif]">
         <GraduationCap className="w-7 h-7 text-blue-200 mb-1.5" />
-        <div className="text-base sm:text-xl font-extrabold tracking-tight">{slide.title}</div>
+        <div className="text-sm sm:text-lg font-extrabold tracking-tight">{slide.title}</div>
         <div className="text-[11px] text-blue-100 mt-0.5">{slide.subtitle}</div>
       </div>
     );
@@ -200,14 +188,14 @@ export const OfferPosterCarousel: React.FC<OfferPosterCarouselProps> = ({ onPost
 
   return (
     <div
-      className="my-4 group relative max-w-[440px] sm:max-w-[460px] mx-auto"
+      className="my-4 group relative w-full max-w-[440px] sm:max-w-[460px] mx-auto"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Sleek YouTube-Thumbnail-Sized 16:9 Carousel Frame */}
       <div
         onClick={onPosterClick}
-        title="55% Discount Offer Showcase — ক্লিক করুন"
+        title="Unity Earning Special Offer Showcase"
         className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-900 cursor-pointer shadow-xs"
       >
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
@@ -236,7 +224,7 @@ export const OfferPosterCarousel: React.FC<OfferPosterCarouselProps> = ({ onPost
             e.stopPropagation();
             goPrev();
           }}
-          className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-slate-950/65 hover:bg-slate-950/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20"
+          className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-slate-950/65 hover:bg-slate-950/90 text-white flex items-center justify-center opacity-70 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer z-20"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -248,16 +236,16 @@ export const OfferPosterCarousel: React.FC<OfferPosterCarouselProps> = ({ onPost
             e.stopPropagation();
             goNext();
           }}
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-slate-950/65 hover:bg-slate-950/90 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20"
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-slate-950/65 hover:bg-slate-950/90 text-white flex items-center justify-center opacity-70 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer z-20"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Minimalist Progress Indicator Below Thumbnail Frame */}
+      {/* Systematic Progress Indicator Below Thumbnail Frame */}
       <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
-        <span className="text-[11px] font-medium text-slate-500 truncate font-['Plus_Jakarta_Sans',sans-serif]">
-          {currentSlide.title}
+        <span className="text-[11px] font-medium text-slate-600 truncate font-['Plus_Jakarta_Sans',sans-serif] tabular-nums">
+          <strong className="text-[#0056D2] font-bold">{currentSlide.step}/07</strong> · {currentSlide.title}
         </span>
 
         <div className="flex items-center gap-1 shrink-0">

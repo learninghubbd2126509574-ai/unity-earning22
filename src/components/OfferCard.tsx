@@ -325,6 +325,61 @@ export const OfferCard: React.FC<OfferCardProps> = ({
             </div>
           </MotionReveal>
 
+          {/* Dedicated English Activation Benefits Section */}
+          <MotionReveal
+            direction="left"
+            distance={24}
+            className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm font-['Plus_Jakarta_Sans',sans-serif]"
+          >
+            <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-200">
+              <div className="min-w-0">
+                <span className="text-xs font-bold text-[#0056D2] block">
+                  Activation Benefits
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] mt-0.5 leading-snug">
+                  What You Receive Upon Activation
+                </h3>
+              </div>
+              <span className="text-xs font-bold text-[#059669] shrink-0 tabular-nums">
+                9 Core Benefits
+              </span>
+            </div>
+
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 pt-2">
+              {[
+                'Activate Student Account',
+                'Instant 300 Taka Cashback',
+                'Lifetime Account Access',
+                'Dedicated Trainer Guideline',
+                'Counselor Guideline',
+                'Personal Account Access',
+                '24 Hours Support',
+                'Income Guarantee',
+                '16+ Courses Access',
+              ].map((benefit, idx, arr) => {
+                const isLastOdd = idx === arr.length - 1;
+                return (
+                  <li
+                    key={benefit}
+                    className={`flex items-center justify-between gap-3 py-2.5 border-b border-slate-100 ${
+                      isLastOdd ? 'sm:col-span-2 border-b-0 pt-3' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
+                      <span className="text-[13px] sm:text-sm font-semibold text-[#0F172A] leading-snug">
+                        {benefit}
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-mono font-semibold text-slate-400 tabular-nums shrink-0">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </MotionReveal>
+
           {/* Payment Instructions & Numbers Section */}
           <div id="payment-section" className="scroll-mt-20">
             <MotionReveal
