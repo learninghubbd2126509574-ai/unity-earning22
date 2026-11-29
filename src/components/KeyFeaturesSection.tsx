@@ -39,8 +39,8 @@ export function KeyFeaturesSection({ onOpenActivation }: KeyFeaturesSectionProps
   ];
 
   return (
-    <section className="py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section className="w-full max-w-full overflow-x-clip py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6">
         
         {/* Section Header */}
         <MotionReveal distance={16} className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">

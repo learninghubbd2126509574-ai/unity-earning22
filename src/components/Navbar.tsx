@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F8FAFC]/95 backdrop-blur-md border-b border-indigo-200/70 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
+    <header className="sticky top-0 z-40 w-full max-w-full bg-[#F8FAFC]/95 backdrop-blur-md border-b border-indigo-200/70 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       {/* Slim Royal Indigo Announcement Strip */}
       <div className="bg-gradient-to-r from-[#1E3A8A] via-[#0056D2] to-[#1E3A8A] text-white text-[11px] py-0.5 px-3 text-center">
         <div className="max-w-6xl mx-auto truncate leading-snug">
@@ -74,12 +74,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Slimmer Main 3-Zone Top Bar */}
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-2 sm:gap-8">
         {/* Zone 1: Circular Logo + Black Heading (UNITY EARNING / E-Learning Platform) */}
         <button
           type="button"
           onClick={onOpenAdmin}
-          className="cursor-pointer select-none flex items-center gap-2.5 group shrink-0 text-left"
+          className="cursor-pointer select-none flex items-center gap-2 sm:gap-2.5 group min-w-0 text-left"
           title="Unity Earning · অ্যাডমিন সেটিংস"
         >
           <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-slate-300 bg-gradient-to-tr from-[#1E3A8A] to-[#0056D2] flex items-center justify-center text-white shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-200">
@@ -151,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {isNotificationOpen && (
-              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-50">
+              <div className="absolute right-0 top-full mt-2 w-[min(22rem,calc(100vw-24px))] sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden z-50">
                 <div className="bg-[#0F172A] text-white p-3.5 sm:p-4 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span className="p-1.5 rounded-lg bg-[#0056D2] text-white">

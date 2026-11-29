@@ -36,8 +36,8 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
   const monthlyIncome = dailyIncome * 26; // 26 working days
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 sm:py-16 font-['Hind_Siliguri']">
-      <MotionReveal distance={20} className="card-premium bg-white rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] shadow-md">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-10 sm:py-16 overflow-x-clip font-['Hind_Siliguri']">
+      <MotionReveal distance={20} className="card-premium bg-white rounded-3xl p-5 sm:p-10 border border-[#E2E8F0] shadow-md">
         
         <div className="flex items-center gap-3.5 mb-8 pb-5 border-b border-[#E2E8F0]">
           <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#0056D2]">
@@ -54,7 +54,7 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           
           {/* Controls Column */}
-          <div className="md:col-span-7 space-y-6">
+          <div className="md:col-span-7 min-w-0 space-y-6">
             
             {/* Skill Selector */}
             <div>
@@ -117,7 +117,7 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
           </div>
 
           {/* Results Display Column */}
-          <div className="md:col-span-5 bg-[#FAFCFF] p-6 sm:p-7 rounded-2xl border border-[#E2E8F0] flex flex-col justify-between">
+          <div className="md:col-span-5 min-w-0 bg-[#FAFCFF] p-5 sm:p-7 rounded-2xl border border-[#E2E8F0] flex flex-col justify-between">
             <div>
               <div className="text-xs font-bold text-[#64748B] uppercase tracking-wider mb-3">
                 আনুমানিক আয় হিসাব:

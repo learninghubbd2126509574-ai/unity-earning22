@@ -87,8 +87,8 @@ export function StudentReviewsSection() {
   };
 
   return (
-    <section className="py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section className="w-full max-w-full overflow-x-clip py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6">
         
         {/* Section Header */}
         <MotionReveal distance={16} className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
@@ -126,7 +126,7 @@ export function StudentReviewsSection() {
         {/* Carousel Container */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-4 sm:gap-6 overflow-x-auto pb-4 no-scrollbar scroll-smooth"
+          className="flex gap-4 sm:gap-6 overflow-x-auto touch-pan-x pb-4 no-scrollbar scroll-smooth"
         >
           {reviews.map((rev, idx) => (
             <MotionReveal
@@ -134,7 +134,7 @@ export function StudentReviewsSection() {
               direction={idx % 2 === 0 ? 'left' : 'right'}
               delay={idx * 0.05}
               distance={30}
-              className="min-w-[280px] sm:min-w-[340px] max-w-[340px] shrink-0"
+              className="w-[82vw] max-w-[320px] sm:w-[340px] sm:max-w-[340px] shrink-0"
             >
               <div className="h-full card-premium p-6 sm:p-7 bg-white border border-[#E2E8F0] rounded-2xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300">
               <div>

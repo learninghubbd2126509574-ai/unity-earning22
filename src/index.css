@@ -12,6 +12,29 @@
     --brand-accent-blue: #EFF6FF;
   }
 
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 767px) {
+    input:not([type="range"]),
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+
   body {
     font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #FAFCFF;
@@ -21,7 +44,6 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-synthesis-weight: none;
-    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -223,13 +223,12 @@ export const UnityAIChatbot: React.FC<UnityAIChatbotProps> = ({
 
   return (
     <>
-      {/* Floating Action Suite on the Bottom-Right (ডান পাশে নিচে) */}
-      <div className="fixed bottom-18 md:bottom-6 right-3.5 md:right-6 z-40 flex flex-col items-end gap-2.5 font-['Hind_Siliguri'] select-none">
+      {/* Floating Action Suite cleanly anchored inside the right edge */}
+      <div className="fixed bottom-[70px] md:bottom-6 right-3 md:right-6 z-40 flex flex-col items-end gap-2 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif] select-none">
         
         {/* 1. Floating WhatsApp Button */}
         <div className="group relative flex items-center">
-          <div className="hidden group-hover:flex absolute right-full mr-2.5 items-center whitespace-nowrap bg-[#101828] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-lg border border-[#079669]/40 gap-1.5 transition-all">
-            <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+          <div className="hidden md:group-hover:flex absolute right-full mr-2.5 items-center whitespace-nowrap bg-[#0F172A] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-lg border border-[#059669]/40 gap-1.5 transition-all pointer-events-none">
             <span>WhatsApp সাপোর্ট</span>
           </div>
 
@@ -237,22 +236,17 @@ export const UnityAIChatbot: React.FC<UnityAIChatbotProps> = ({
             href={WHATSAPP_CHANNEL_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-lg shadow-[#25D366]/30 hover:scale-108 active:scale-95 transition-all duration-200 cursor-pointer border-2 border-white"
+            className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-md shadow-[#25D366]/25 active:scale-95 transition-transform duration-200 cursor-pointer border-2 border-white"
             aria-label="WhatsApp সাপোর্ট"
             title="WhatsApp সাপোর্ট ও চ্যানেল"
           >
-            <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-white"></span>
-            </span>
-            <WhatsAppIcon size={22} className="w-5.5 h-5.5 text-white drop-shadow-xs" />
+            <WhatsAppIcon size={20} className="w-5 h-5 md:w-5.5 md:h-5.5 text-white" />
           </a>
         </div>
 
         {/* 2. Floating Telegram Button */}
         <div className="group relative flex items-center">
-          <div className="hidden group-hover:flex absolute right-full mr-2.5 items-center whitespace-nowrap bg-[#101828] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-lg border border-[#315CF5]/40 gap-1.5 transition-all">
-            <span className="w-2 h-2 rounded-full bg-[#315CF5] animate-pulse" />
+          <div className="hidden md:group-hover:flex absolute right-full mr-2.5 items-center whitespace-nowrap bg-[#0F172A] text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-lg border border-[#0056D2]/40 gap-1.5 transition-all pointer-events-none">
             <span>Telegram চ্যানেল</span>
           </div>
 
@@ -260,11 +254,11 @@ export const UnityAIChatbot: React.FC<UnityAIChatbotProps> = ({
             href={TELEGRAM_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#0088CC] hover:bg-[#0077B5] text-white shadow-lg shadow-[#0088CC]/30 hover:scale-108 active:scale-95 transition-all duration-200 cursor-pointer border-2 border-white"
+            className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#0088CC] hover:bg-[#0077B5] text-white shadow-md shadow-[#0088CC]/25 active:scale-95 transition-transform duration-200 cursor-pointer border-2 border-white"
             aria-label="Telegram চ্যানেল"
             title="Telegram চ্যানেল (@unityearning12)"
           >
-            <TelegramIcon size={24} className="w-6 h-6" />
+            <TelegramIcon size={22} className="w-5.5 h-5.5 md:w-6 md:h-6" />
           </a>
         </div>
       </div>
@@ -404,7 +398,7 @@ export const UnityAIChatbot: React.FC<UnityAIChatbotProps> = ({
           </div>
 
           {/* Quick Prompts Carousel */}
-          <div className="px-3 py-2 bg-white border-t border-slate-100 overflow-x-auto no-scrollbar flex items-center gap-1.5 shrink-0">
+          <div className="px-3 py-2 bg-white border-t border-slate-100 overflow-x-auto touch-pan-x no-scrollbar flex items-center gap-1.5 shrink-0">
             {quickPrompts.map((p, i) => (
               <button
                 key={i}

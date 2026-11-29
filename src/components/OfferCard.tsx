@@ -108,7 +108,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({
   ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-6 sm:pt-10 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
+    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-6 sm:pt-10 overflow-x-clip font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       
       {/* Editorial Bengali Hero Header - Top Line Narrower, Bottom Line Wider */}
       <MotionReveal direction="left" distance={36} className="text-center max-w-4xl mx-auto mb-8 sm:mb-12">
@@ -151,7 +151,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         
         {/* LEFT COLUMN (lg:col-span-7): Offer Card, 50m Timer, YouTube-Sized Carousel & Payment */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 min-w-0 space-y-6">
           
           {/* Primary Offer Card */}
           <MotionReveal
@@ -348,19 +348,19 @@ export const OfferCard: React.FC<OfferCardProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Nagad Card */}
-                  <div className="p-3.5 rounded-xl border border-orange-200 bg-[#FFF7ED]/60 flex items-center justify-between">
-                    <div>
+                  <div className="p-3.5 rounded-xl border border-orange-200 bg-[#FFF7ED]/60 flex items-center justify-between gap-2 min-w-0">
+                    <div className="min-w-0">
                       <span className="text-[11px] font-bold text-[#EA580C] block">
                         নগদ (পার্সোনাল)
                       </span>
-                      <span className="font-mono tabular-nums font-bold text-base sm:text-lg text-[#0F172A]">
+                      <span className="font-mono tabular-nums font-bold text-base sm:text-lg text-[#0F172A] break-all">
                         {nagadNumber}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={(e) => handleCopy(nagadNumber, e)}
-                      className="btn-secondary h-9 px-3 text-xs font-bold cursor-pointer"
+                      className="btn-secondary h-9 px-3 text-xs font-bold cursor-pointer shrink-0"
                     >
                       {copiedNumber === nagadNumber ? (
                         <>
@@ -377,12 +377,12 @@ export const OfferCard: React.FC<OfferCardProps> = ({
                   </div>
 
                   {/* Upay Card */}
-                  <div className="p-3.5 rounded-xl border border-blue-200 bg-[#EFF6FF]/60 flex items-center justify-between">
-                    <div>
+                  <div className="p-3.5 rounded-xl border border-blue-200 bg-[#EFF6FF]/60 flex items-center justify-between gap-2 min-w-0">
+                    <div className="min-w-0">
                       <span className="text-[11px] font-bold text-[#0056D2] block">
                         উপায় (পার্সোনাল)
                       </span>
-                      <span className="font-mono tabular-nums font-bold text-base sm:text-lg text-[#0F172A]">
+                      <span className="font-mono tabular-nums font-bold text-base sm:text-lg text-[#0F172A] break-all">
                         {upayNumber}
                       </span>
                     </div>
@@ -493,29 +493,29 @@ export const OfferCard: React.FC<OfferCardProps> = ({
         </div>
 
         {/* RIGHT COLUMN (lg:col-span-5): 12 Courses & Membership Benefits */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 min-w-0 space-y-6">
           
           {/* 12 Courses Index */}
-          <MotionReveal distance={24} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
-              <div className="flex items-center gap-2">
+          <MotionReveal distance={24} className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <Zap className="w-4 h-4 text-[#0056D2] shrink-0" />
-                <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">
+                <h3 className="text-sm sm:text-base font-bold text-[#0F172A] truncate">
                   মেম্বারশিপে অন্তর্ভুক্ত ১২+ কোর্স
                 </h3>
               </div>
-              <span className="text-xs font-bold text-[#0056D2]">
+              <span className="text-xs font-bold text-[#0056D2] shrink-0">
                 এক ফি-তেই সব
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
               {coursesList.map((course, index) => (
                 <button
                   key={course.id}
                   type="button"
                   onClick={() => onSelectCourse && onSelectCourse(course.id)}
-                  className="p-2.5 sm:p-3 rounded-xl border border-slate-200 hover:border-[#0056D2] hover:bg-[#EFF6FF]/50 transition-colors text-left flex items-center justify-between gap-1.5 text-[13px] font-semibold text-[#0F172A] group cursor-pointer"
+                  className="min-w-0 overflow-hidden p-2.5 sm:p-3 rounded-xl border border-slate-200 hover:border-[#0056D2] hover:bg-[#EFF6FF]/50 transition-colors text-left flex items-center justify-between gap-1.5 text-[12px] sm:text-[13px] font-semibold text-[#0F172A] group cursor-pointer"
                 >
                   <span className="truncate leading-snug">
                     <span className="text-slate-400 font-mono text-[11px] mr-1.5 tabular-nums">

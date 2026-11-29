@@ -109,8 +109,8 @@ export default function App() {
       canvas.style.position = 'fixed';
       canvas.style.top = '0';
       canvas.style.left = '0';
-      canvas.style.width = '100vw';
-      canvas.style.height = '100vh';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
       canvas.style.pointerEvents = 'none';
       canvas.style.zIndex = '9999';
       document.body.appendChild(canvas);
@@ -173,7 +173,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FC] text-[#101828] flex flex-col font-['Hind_Siliguri']">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F6F8FC] text-[#101828] flex flex-col font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       
       {/* Top Header Navigation */}
       <Navbar
@@ -187,7 +187,7 @@ export default function App() {
       />
 
       {/* Main Content Sections */}
-      <main className="flex-1">
+      <main className="flex-1 w-full max-w-full overflow-x-clip">
         {/* View Switcher */}
         {activeSection === 'card' && (
           <div className="space-y-6 pb-12">
@@ -268,7 +268,7 @@ export default function App() {
       </main>
 
       {/* Professional Multi-Column Educational Footer */}
-      <footer className="bg-white border-t border-[#E4E7EC] text-[#667085] text-xs pt-12 pb-24 sm:pb-12 px-4 sm:px-6 mt-14">
+      <footer className="w-full max-w-full overflow-x-clip bg-white border-t border-[#E4E7EC] text-[#667085] text-xs pt-12 pb-24 sm:pb-12 px-4 sm:px-6 mt-14">
         <div className="max-w-6xl mx-auto">
           {/* Main 4-Column Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-[#E4E7EC]">
@@ -485,56 +485,56 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Native App Bottom Navigation Dock (Fixed bottom bar) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E4E7EC] py-1.5 px-2 flex items-center justify-around shadow-[0_-2px_10px_rgba(16,24,40,0.05)] safe-area-bottom">
+      {/* Mobile Native App Bottom Navigation Dock (Locked to 100% phone width) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 w-full max-w-full bg-white/95 backdrop-blur-md border-t border-[#E4E7EC] py-1 px-1 grid grid-cols-5 items-center shadow-[0_-2px_10px_rgba(16,24,40,0.05)] safe-area-bottom">
         <button
           onClick={() => { setActiveSection('card'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all cursor-pointer min-h-[44px] ${
-            activeSection === 'card' ? 'text-[#315CF5] font-bold' : 'text-[#667085] hover:text-[#101828]'
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer min-h-[44px] min-w-0 ${
+            activeSection === 'card' ? 'text-[#0056D2] font-bold' : 'text-[#667085] hover:text-[#101828]'
           }`}
         >
-          <Sparkles className="w-4 h-4 mb-0.5" />
-          <span className="text-[10px] tracking-tight">অফার</span>
+          <Sparkles className="w-4 h-4 mb-0.5 shrink-0" />
+          <span className="text-[10px] tracking-tight truncate max-w-full">অফার</span>
         </button>
 
         <button
           onClick={() => { setActiveSection('courses'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all cursor-pointer min-h-[44px] ${
-            activeSection === 'courses' ? 'text-[#315CF5] font-bold' : 'text-[#667085] hover:text-[#101828]'
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer min-h-[44px] min-w-0 ${
+            activeSection === 'courses' ? 'text-[#0056D2] font-bold' : 'text-[#667085] hover:text-[#101828]'
           }`}
         >
-          <BookOpen className="w-4 h-4 mb-0.5" />
-          <span className="text-[10px] tracking-tight">কোর্সসমূহ</span>
+          <BookOpen className="w-4 h-4 mb-0.5 shrink-0" />
+          <span className="text-[10px] tracking-tight truncate max-w-full">কোর্সসমূহ</span>
         </button>
 
         <button
           onClick={() => { setActiveSection('reviews'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all cursor-pointer min-h-[44px] ${
-            activeSection === 'reviews' ? 'text-[#315CF5] font-bold' : 'text-[#667085] hover:text-[#101828]'
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer min-h-[44px] min-w-0 ${
+            activeSection === 'reviews' ? 'text-[#0056D2] font-bold' : 'text-[#667085] hover:text-[#101828]'
           }`}
         >
-          <MessageSquare className="w-4 h-4 mb-0.5" />
-          <span className="text-[10px] tracking-tight">রিভিউ</span>
+          <MessageSquare className="w-4 h-4 mb-0.5 shrink-0" />
+          <span className="text-[10px] tracking-tight truncate max-w-full">রিভিউ</span>
         </button>
 
         <button
           onClick={() => { setActiveSection('calculator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all cursor-pointer min-h-[44px] ${
-            activeSection === 'calculator' ? 'text-[#315CF5] font-bold' : 'text-[#667085] hover:text-[#101828]'
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer min-h-[44px] min-w-0 ${
+            activeSection === 'calculator' ? 'text-[#0056D2] font-bold' : 'text-[#667085] hover:text-[#101828]'
           }`}
         >
-          <Calculator className="w-4 h-4 mb-0.5" />
-          <span className="text-[10px] tracking-tight">ক্যালকুলেটর</span>
+          <Calculator className="w-4 h-4 mb-0.5 shrink-0" />
+          <span className="text-[10px] tracking-tight truncate max-w-full">ক্যালকুলেটর</span>
         </button>
 
         <button
           onClick={() => { setActiveSection('faq'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all cursor-pointer min-h-[44px] ${
-            activeSection === 'faq' ? 'text-[#315CF5] font-bold' : 'text-[#667085] hover:text-[#101828]'
+          className={`flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all cursor-pointer min-h-[44px] min-w-0 ${
+            activeSection === 'faq' ? 'text-[#0056D2] font-bold' : 'text-[#667085] hover:text-[#101828]'
           }`}
         >
-          <HelpCircle className="w-4 h-4 mb-0.5" />
-          <span className="text-[10px] tracking-tight">প্রশ্নোত্তর</span>
+          <HelpCircle className="w-4 h-4 mb-0.5 shrink-0" />
+          <span className="text-[10px] tracking-tight truncate max-w-full">প্রশ্নোত্তর</span>
         </button>
       </nav>
 
