@@ -55,21 +55,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   const savingsAmount = Math.max(0, 1100 - currentPrice);
 
   const navItems = [
-    { id: 'card', label: 'অফার ড্যাশবোর্ড' },
-    { id: 'courses', label: 'কোর্স ক্যাটালগ' },
-    { id: 'reviews', label: 'শিক্ষার্থীদের মতামত' },
-    { id: 'calculator', label: 'আয় ক্যালকুলেটর' },
-    { id: 'faq', label: 'প্রশ্নোত্তর' },
+    { id: 'card', label: 'Offer Dashboard' },
+    { id: 'courses', label: 'Course Catalog' },
+    { id: 'reviews', label: 'Student Reviews' },
+    { id: 'calculator', label: 'Income Calculator' },
+    { id: 'faq', label: 'FAQ' },
   ];
 
   return (
     <header className="sticky top-0 z-40 w-full max-w-full bg-[#F8FAFC]/95 backdrop-blur-md border-b border-indigo-200/70 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       {/* Slim Royal Indigo Announcement Strip */}
-      <div className="bg-gradient-to-r from-[#1E3A8A] via-[#0056D2] to-[#1E3A8A] text-white text-[11px] py-0.5 px-3 text-center">
+      <div className="bg-gradient-to-r from-[#1E3A8A] via-[#0056D2] to-[#1E3A8A] text-white text-[11px] py-0.5 px-3 text-center font-['Plus_Jakarta_Sans',sans-serif]">
         <div className="max-w-6xl mx-auto truncate leading-snug">
-          <span className="text-blue-100">মেম্বারশিপ অফার: </span>
-          <strong className="text-amber-300 font-bold">৩০০ ৳ ইনস্ট্যান্ট ক্যাশব্যাক</strong>
-          <span className="text-blue-100"> নিশ্চিত</span>
+          <span className="text-blue-100 font-medium">Membership Offer: </span>
+          <strong className="text-amber-300 font-bold">300 Taka Instant Cashback</strong>
         </div>
       </div>
 
@@ -106,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Zone 2: Clean Typography Nav Links */}
-        <nav className="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-slate-700">
+        <nav className="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-slate-700 font-['Plus_Jakarta_Sans',sans-serif]">
           {navItems.map((item) => (
             <button
               key={item.id}

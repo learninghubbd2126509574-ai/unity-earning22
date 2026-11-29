@@ -112,12 +112,6 @@ export const OfferCard: React.FC<OfferCardProps> = ({
       
       {/* Editorial Bengali Hero Header - Top Line Narrower, Bottom Line Wider */}
       <MotionReveal direction="left" distance={36} className="text-center max-w-4xl mx-auto mb-8 sm:mb-12">
-        <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 mb-3">
-          <span className="text-[#0056D2] font-bold">ইউনিটি আর্নিং ই-লার্নিং হাব</span>
-          <span aria-hidden="true">·</span>
-          <span className="text-[#059669] font-semibold">গভর্নমেন্ট আইডি ভেরিফাইড</span>
-        </div>
-
         <h1 className="font-bold text-[#0F172A] leading-[1.4] sm:leading-[1.35] flex flex-col items-center">
           <span className="block text-[20px] sm:text-[30px] lg:text-[36px]">
             প্র্যাক্টিক্যাল আইটি স্কিল শিখুন,
@@ -132,16 +126,16 @@ export const OfferCard: React.FC<OfferCardProps> = ({
         </p>
 
         {/* Clean Proof Strip */}
-        <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] sm:text-sm text-slate-600 font-medium tabular-nums">
-          <span>
+        <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-x-1.5 sm:gap-x-2.5 gap-y-1 text-[11.5px] sm:text-sm text-slate-600 font-medium tabular-nums">
+          <span className="whitespace-nowrap">
             <strong className="text-[#0F172A] font-bold">৬৩,০০০+</strong> শিক্ষার্থী যুক্ত
           </span>
-          <span aria-hidden="true" className="text-slate-300">·</span>
-          <span>
+          <span aria-hidden="true" className="text-slate-400">·</span>
+          <span className="whitespace-nowrap">
             <strong className="text-[#0F172A] font-bold">৪.৯/৫</strong> রেটিং (১২,৫০০+ রিভিউ)
           </span>
-          <span aria-hidden="true" className="text-slate-300">·</span>
-          <span>
+          <span aria-hidden="true" className="text-slate-400">·</span>
+          <span className="whitespace-nowrap">
             <strong className="text-[#0F172A] font-bold">২৪/৭</strong> ডেডিকেটেড মেন্টর সাপোর্ট
           </span>
         </div>
