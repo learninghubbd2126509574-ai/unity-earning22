@@ -93,18 +93,17 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   };
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 font-['Hind_Siliguri']">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       
       {/* Section Header */}
       <MotionReveal distance={16} className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0056D2] bg-[#EFF6FF] px-3.5 py-1 rounded-full border border-[#BFDBFE] mb-3">
-          <BookOpen className="w-4 h-4 text-[#0056D2]" />
-          <span>{COURSES_DATA.length}টি প্রফেশনাল স্কিল কোর্স ও জব ট্রেইনিং</span>
+        <div className="text-xs font-bold text-[#0056D2] mb-2">
+          {COURSES_DATA.length}টি প্রফেশনাল স্কিল কোর্স ও জব ট্রেইনিং
         </div>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F172A] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] leading-[1.35] [text-wrap:balance]">
           উপলব্ধ কোর্স ও লাইভ ট্রেইনিং ক্যাটালগ
         </h2>
-        <p className="text-xs sm:text-base text-[#475569] mt-2 font-normal leading-relaxed max-w-2xl mx-auto">
+        <p className="text-xs sm:text-base text-slate-600 mt-2 font-normal leading-[1.7] max-w-2xl mx-auto">
           প্রতিটি কোর্স সহজ বাংলায় হাতে-কলমে প্র্যাক্টিক্যাল মডিউল দিয়ে সাজানো। এক মেম্বারশিপেই আনলক করুন ১২টি পূর্ণাঙ্গ কোর্স।
         </p>
       </MotionReveal>
@@ -183,35 +182,34 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                             <span>{course.titleBn}</span>
                             <span className="text-[11px] font-normal text-[#64748B]">({course.titleEn})</span>
                           </h4>
-                          <span className="text-[10px] font-bold text-[#0056D2] bg-[#EFF6FF] px-2 py-0.5 rounded-md inline-block mt-1">
+                          <span className="text-[11px] font-semibold text-[#0056D2] block mt-0.5">
                             {course.category}
                           </span>
-                          <p className="text-[11px] text-[#475569] mt-1.5 line-clamp-2 leading-relaxed font-normal">
+                          <p className="text-[11px] text-[#475569] mt-1 line-clamp-2 leading-relaxed font-normal">
                             {course.description}
                           </p>
                         </div>
                       </div>
                     </div>
 
-                    {/* Metadata Footer: Course Duration, Lesson Count & Seats */}
+                    {/* Metadata Footer: Course Duration, Lesson Count */}
                     <div className="mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B] flex-wrap gap-2">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-1 text-[#0F172A] font-medium">
-                          <Clock className="w-3.5 h-3.5 text-[#0056D2]" />
-                          <span>সময়কাল: {course.duration}</span>
+                      <div className="flex items-center gap-2 tabular-nums">
+                        <span className="text-[#0F172A] font-medium">
+                          সময়কাল: {course.duration}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[#64748B]">
-                          <Layers className="w-3.5 h-3.5" />
-                          <span>{course.lessonCount}টি লেসন</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-slate-500">
+                          {course.lessonCount}টি লেসন
                         </span>
                       </div>
 
-                      <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                      <span className={`text-[11px] font-bold ${
                         isSelected 
-                          ? 'bg-[#0056D2] text-white' 
-                          : 'bg-slate-100 text-slate-700'
+                          ? 'text-[#0056D2]' 
+                          : 'text-slate-500'
                       }`}>
-                        {isSelected ? 'নির্বাচিত' : 'বিস্তারিত'}
+                        {isSelected ? 'নির্বাচিত' : 'বিস্তারিত →'}
                       </span>
                     </div>
                   </div>
@@ -233,26 +231,24 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
                     {activeCourse.icon}
                   </span>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0056D2] bg-[#EFF6FF] px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0056D2]">
                       {activeCourse.category}
                     </span>
-                    <h3 className="text-lg sm:text-xl font-black text-[#0F172A] mt-1 flex items-center gap-2">
-                      {activeCourse.titleBn}
-                      <span className="text-xs text-[#64748B] font-semibold">({activeCourse.titleEn})</span>
+                    <h3 className="text-lg sm:text-xl font-black text-[#0F172A] mt-0.5 flex items-center gap-2 flex-wrap">
+                      <span>{activeCourse.titleBn}</span>
+                      <span className="text-xs text-slate-500 font-semibold">({activeCourse.titleEn})</span>
                     </h3>
-                    <div className="text-xs text-[#059669] font-bold mt-1 flex items-center gap-1.5">
-                      <TrendingUp className="w-3.5 h-3.5 text-[#059669]" />
-                      <span>দৈনিক সম্ভাব্য ইনকাম: <strong>{activeCourse.dailyEarningEst}</strong></span>
+                    <div className="text-xs text-[#059669] font-bold mt-1">
+                      দৈনিক সম্ভাব্য ইনকাম: {activeCourse.dailyEarningEst}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex sm:flex-col items-end gap-1.5 shrink-0 text-right">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F172A] bg-white px-3 py-1 rounded-xl border border-[#E2E8F0]">
-                    <Clock className="w-3.5 h-3.5 text-[#0056D2]" />
-                    <span>কোর্স সময়কাল: {activeCourse.duration}</span>
+                <div className="flex sm:flex-col items-end gap-1 shrink-0 text-right text-xs tabular-nums">
+                  <span className="font-bold text-[#0F172A]">
+                    সময়কাল: {activeCourse.duration}
                   </span>
-                  <span className="text-[11px] text-[#64748B] font-semibold">
+                  <span className="text-[11px] text-slate-500 font-medium">
                     মোট {activeCourse.lessonCount}টি প্র্যাক্টিক্যাল ক্লাস
                   </span>
                 </div>
@@ -352,16 +348,16 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
             {/* Bottom Callout CTA with Total Seats & Price Note */}
             <div className="bg-gradient-to-r from-[#EFF6FF] via-white to-[#EFF6FF] rounded-2xl p-4 sm:p-5 border border-[#BFDBFE] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-2.5 flex-wrap">
                   <h4 className="text-sm font-bold text-[#0F172A]">
                     এই কোর্স সহ ১২টি পূর্ণাঙ্গ কোর্স আনলক করুন
                   </h4>
-                  <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200 font-mono">
-                    Total Seats: {availableSeats}
+                  <span className="text-[11px] font-bold text-amber-800 font-mono tabular-nums">
+                    · {availableSeats} Seats Left
                   </span>
                 </div>
-                <p className="text-[11px] text-[#64748B] font-normal mt-1">
-                  এককালীন মাত্র <strong className="text-[#0056D2] font-bold">৳{currentPrice}</strong> টাকা এডমিশন ফি দিয়ে আজীবন সব ক্লাসের অ্যাক্সেস নিন।
+                <p className="text-[11px] text-slate-600 font-normal mt-1">
+                  এককালীন মাত্র <strong className="text-[#0056D2] font-bold tabular-nums">৳{currentPrice}</strong> টাকা এডমিশন ফি দিয়ে আজীবন সব ক্লাসের অ্যাক্সেস নিন।
                 </p>
               </div>
 

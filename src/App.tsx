@@ -44,6 +44,10 @@ export default function App() {
     const settings = loadPricingSettings();
     return settings.upayNumber || DEFAULT_UPAY_NUMBER;
   });
+  const [logoUrl, setLogoUrl] = useState<string | undefined>(() => {
+    const settings = loadPricingSettings();
+    return settings.logoUrl;
+  });
 
   const syncPrice = useCallback(() => {
     const settings = loadPricingSettings();
@@ -55,12 +59,13 @@ export default function App() {
     if (settings.videoUrl) setVideoUrl(settings.videoUrl);
     if (settings.nagadNumber) setNagadNumber(settings.nagadNumber);
     if (settings.upayNumber) setUpayNumber(settings.upayNumber);
+    if (settings.logoUrl !== undefined) setLogoUrl(settings.logoUrl || undefined);
   }, []);
 
   useEffect(() => {
     syncPrice();
     
-    // Subscribe to Firebase Firestore real-time pricing, seats, video URL & numbers changes
+    // Subscribe to Firebase Firestore real-time pricing, seats, video URL, numbers & logo changes
     const unsubscribeFirebase = subscribeToPricingSettings((newSettings) => {
       savePricingSettings(newSettings);
       const effective = calculateEffectivePrice(newSettings);
@@ -71,6 +76,7 @@ export default function App() {
       if (newSettings.videoUrl) setVideoUrl(newSettings.videoUrl);
       if (newSettings.nagadNumber) setNagadNumber(newSettings.nagadNumber);
       if (newSettings.upayNumber) setUpayNumber(newSettings.upayNumber);
+      if (newSettings.logoUrl !== undefined) setLogoUrl(newSettings.logoUrl || undefined);
     });
 
     // Re-check periodically in case midnight crossed
@@ -92,6 +98,7 @@ export default function App() {
       if (settings.videoUrl) setVideoUrl(settings.videoUrl);
       if (settings.nagadNumber) setNagadNumber(settings.nagadNumber);
       if (settings.upayNumber) setUpayNumber(settings.upayNumber);
+      if (settings.logoUrl !== undefined) setLogoUrl(settings.logoUrl || undefined);
     }
   };
 
@@ -176,6 +183,7 @@ export default function App() {
         onOpenAdmin={() => setIsAdminOpen(true)}
         currentPrice={currentPrice}
         availableSeats={availableSeats}
+        logoUrl={logoUrl}
       />
 
       {/* Main Content Sections */}
@@ -267,27 +275,30 @@ export default function App() {
             
             {/* Col 1 (lg:col-span-4): Brand & Platform Mission */}
             <div className="lg:col-span-4 space-y-3.5">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-[#315CF5] flex items-center justify-center text-white font-bold text-sm">
-                  UE
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-200 bg-[#0056D2] flex items-center justify-center text-white font-bold text-xs shrink-0">
+                  {logoUrl ? (
+                    <img src={logoUrl} alt="Unity Earning Logo" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                  ) : (
+                    <span>UE</span>
+                  )}
                 </div>
-                <div>
-                  <div className="font-['Plus_Jakarta_Sans',sans-serif] font-black text-lg tracking-tight leading-none text-[#101828] uppercase">
-                    <span>UNITY</span>
-                    <span className="text-[#315CF5]">EARNING</span>
+                <div className="font-['Plus_Jakarta_Sans',sans-serif]">
+                  <div className="font-bold text-base tracking-normal leading-none text-[#0056D2]">
+                    Unity Earning
                   </div>
-                  <span className="text-[10px] font-bold text-[#315CF5] tracking-wider uppercase block mt-0.5">
+                  <span className="text-[13.5px] font-semibold tracking-[0.045em] block mt-0.5 text-[#0F172A]">
                     E-Learning Platform
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#667085] leading-relaxed max-w-sm font-normal">
-                Unity Earning E-Learning Platform - বাস্তবমুখী আইটি দক্ষতা উন্নয়ন, আধুনিক ফ্রিল্যান্সিং গাইডলাইন ও শিক্ষার্থীদের জন্য নির্ভরযোগ্য অনলাইন ক্যারিয়ার হাব।
+              <p className="text-xs text-[#667085] leading-[1.7] max-w-sm font-normal">
+                Unity Earning ই-লার্নিং প্ল্যাটফর্ম - বাস্তবমুখী আইটি দক্ষতা উন্নয়ন, আধুনিক ফ্রিল্যান্সিং গাইডলাইন ও শিক্ষার্থীদের জন্য নির্ভরযোগ্য অনলাইন ক্যারিয়ার হাব।
               </p>
 
-              {/* Official Social Badges */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
+              {/* Official Social Links */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a 
                   href="https://whatsapp.com/channel/0029VbB4RqI3mFY5nkzbCs0p" 
                   target="_blank" 
@@ -310,8 +321,8 @@ export default function App() {
                   <span>Telegram</span>
                 </a>
 
-                <span className="bg-[#ECFDF5] text-[#079669] px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-[#A7F3D0]">
-                  ৳৩০০ ক্যাশব্যাক
+                <span className="text-[#059669] text-[11px] font-bold">
+                  · ৳৩০০ ক্যাশব্যাক নিশ্চিত
                 </span>
               </div>
             </div>
@@ -545,12 +556,14 @@ export default function App() {
         videoUrl={videoUrl}
         nagadNumber={nagadNumber}
         upayNumber={upayNumber}
+        logoUrl={logoUrl}
         onUpdatePrice={handleUpdatePrice}
         onUpdateSeats={(seats) => setAvailableSeats(seats)}
         onUpdateSettings={(settings) => {
           if (settings.videoUrl) setVideoUrl(settings.videoUrl);
           if (settings.nagadNumber) setNagadNumber(settings.nagadNumber);
           if (settings.upayNumber) setUpayNumber(settings.upayNumber);
+          if (settings.logoUrl !== undefined) setLogoUrl(settings.logoUrl || undefined);
         }}
       />
 

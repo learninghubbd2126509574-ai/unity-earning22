@@ -87,20 +87,19 @@ export function StudentReviewsSection() {
   };
 
   return (
-    <section className="py-12 sm:py-16 font-['Hind_Siliguri']">
+    <section className="py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
         <MotionReveal distance={16} className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0056D2] bg-[#EFF6FF] px-3 py-1 rounded-full border border-[#BFDBFE] mb-2.5">
-              <MessageSquare className="w-4 h-4 text-[#0056D2]" />
-              <span>বাস্তব অভিজ্ঞতা ও ফিডব্যাক</span>
+            <div className="text-xs font-bold text-[#0056D2] mb-2">
+              বাস্তব অভিজ্ঞতা ও ফিডব্যাক
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F172A] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] leading-[1.35]">
               শিক্ষার্থীদের মতামত ও রিভিউ
             </h2>
-            <p className="text-xs sm:text-base text-[#475569] mt-1.5 font-normal">
+            <p className="text-xs sm:text-base text-slate-600 mt-1.5 font-normal leading-[1.7]">
               হাজারো শিক্ষার্থী ইউনিটি আর্নিং-এ যুক্ত হয়ে ঘরে বসেই ফ্রিল্যান্সিং স্কিল শিখছেন
             </p>
           </div>
@@ -147,7 +146,7 @@ export function StudentReviewsSection() {
                     ))}
                   </div>
                   {rev.verifiedCashback && (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669]">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" />
                       <span>ভেরিফাইড</span>
                     </span>
@@ -161,17 +160,17 @@ export function StudentReviewsSection() {
               </div>
 
               {/* Author Info */}
-              <div className="pt-3.5 border-t border-[#E2E8F0] flex items-center justify-between">
+              <div className="pt-3.5 border-t border-slate-200 flex items-center justify-between gap-2">
                 <div>
                   <h4 className="text-xs sm:text-sm font-bold text-[#0F172A]">
                     {rev.name}
                   </h4>
-                  <p className="text-[11px] text-[#64748B]">
+                  <p className="text-[11px] text-slate-500">
                     {rev.timeAgo}
                   </p>
                 </div>
                 {rev.tag && (
-                  <span className="text-[11px] font-bold text-[#0056D2] bg-[#EFF6FF] px-2.5 py-0.5 rounded-md">
+                  <span className="text-[11px] font-semibold text-[#0056D2]">
                     {rev.tag}
                   </span>
                 )}

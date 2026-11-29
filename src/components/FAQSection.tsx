@@ -28,11 +28,10 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
   return (
     <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14 font-['Hind_Siliguri'] overflow-hidden">
       <MotionReveal direction="up" distance={30} className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#315CF5] mb-2">
-          <HelpCircle className="w-4 h-4 text-[#315CF5]" />
-          <span>সাধারণ জিজ্ঞাসা ও উত্তর</span>
+        <div className="text-xs font-bold text-[#0056D2] mb-2">
+          সাধারণ জিজ্ঞাসা ও উত্তর
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#101828] tracking-tight">সচরাচর জিজ্ঞাসিত প্রশ্নসমূহ</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#101828] tracking-tight [text-wrap:balance]">সচরাচর জিজ্ঞাসিত প্রশ্নসমূহ</h2>
         <p className="text-xs sm:text-sm text-[#667085] mt-1.5 font-normal leading-relaxed">
           আপনার কোনো প্রশ্ন থাকলে নিচের উত্তরগুলো দেখতে পারেন অথবা সরাসরি আমাদের লাইভ AI চ্যাটবট, টেলিগ্রাম ও হোয়াটসঅ্যাপে যোগাযোগ করতে পারেন
         </p>
@@ -43,21 +42,20 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
         <MotionReveal distance={16} className="mb-8">
           <div 
             onClick={onOpenChatbot}
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 p-5 sm:p-6 text-white shadow-lg shadow-blue-500/20 border border-blue-400/30 cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.01]"
+            className="group relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#0B2559] to-[#0056D2] p-5 sm:p-6 text-white shadow-md border border-blue-900/40 cursor-pointer transition-all duration-300 hover:shadow-lg"
           >
-            <div className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
             <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
-                  <Bot className="w-6 h-6 text-white" />
+                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                  <Bot className="w-5.5 h-5.5 text-white" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
                       লাইভ AI চ্যাটবট সহকারী
                     </h3>
-                    <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
-                      Instant AI
+                    <span className="text-[11px] text-emerald-300 font-bold">
+                      · Instant Support
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-blue-100 mt-0.5 font-normal">

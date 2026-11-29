@@ -39,26 +39,25 @@ export function KeyFeaturesSection({ onOpenActivation }: KeyFeaturesSectionProps
   ];
 
   return (
-    <section className="py-12 sm:py-16 font-['Hind_Siliguri']">
+    <section className="py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
         <MotionReveal distance={16} className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0056D2] bg-[#EFF6FF] px-3 py-1 rounded-full border border-[#BFDBFE] mb-3">
-            <ShieldCheck className="w-4 h-4 text-[#0056D2]" />
-            <span>কেন ইউনিটি আর্নিং প্ল্যাটফর্ম বেছে নেবেন?</span>
+          <div className="text-xs font-bold text-[#0056D2] mb-2">
+            কেন ইউনিটি আর্নিং প্ল্যাটফর্ম বেছে নেবেন
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F172A] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] leading-[1.35] [text-wrap:balance]">
             প্রফেশনাল লার্নিং ইকোসিস্টেম ও সুবিধা
           </h2>
 
-          <p className="text-xs sm:text-base text-[#475569] mt-2 font-normal leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xs sm:text-base text-slate-600 mt-2.5 font-normal leading-[1.7] max-w-2xl mx-auto">
             বাস্তবমুখী প্র্যাক্টিক্যাল ট্রেইনিং ও বিশ্বস্ত লার্নিং এনভায়রনমেন্ট — যা আপনার অনলাইন স্কিল ও ক্যারিয়ার ডেভেলপমেন্টে সেরা সুযোগ তৈরি করবে।
           </p>
         </MotionReveal>
 
-        {/* 4-Column Coursera Style Grid */}
+        {/* 4-Column Unsloped Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {features.map((feat, idx) => {
             const Icon = feat.icon;
@@ -68,15 +67,15 @@ export function KeyFeaturesSection({ onOpenActivation }: KeyFeaturesSectionProps
                 key={idx}
                 delay={idx * 0.08}
                 direction={direction}
-                distance={40}
-                className="card-premium p-6 sm:p-7 flex flex-col justify-between bg-white border border-[#E2E8F0] rounded-2xl group hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md"
+                distance={36}
+                className="p-6 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl group hover:border-slate-300 transition-colors duration-200 shadow-xs"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#0056D2] group-hover:scale-105 group-hover:bg-[#0056D2] group-hover:text-white transition-all duration-300">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#0056D2] group-hover:bg-[#0056D2] group-hover:text-white transition-colors duration-200">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-extrabold text-[#059669] bg-[#ECFDF5] px-2.5 py-0.5 rounded-full border border-[#A7F3D0]">
+                    <span className="text-[11px] font-bold text-[#059669]">
                       {feat.tag}
                     </span>
                   </div>
@@ -84,7 +83,7 @@ export function KeyFeaturesSection({ onOpenActivation }: KeyFeaturesSectionProps
                   <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mb-0.5 group-hover:text-[#0056D2] transition-colors">
                     {feat.title}
                   </h3>
-                  <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[11.5px] font-semibold text-[#0056D2] mb-2.5">
+                  <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[11px] font-semibold text-slate-500 mb-2.5">
                     {feat.subtitle}
                   </div>
                   <p className="text-xs text-[#475569] leading-relaxed font-normal">

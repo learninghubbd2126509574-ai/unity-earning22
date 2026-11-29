@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
-const TIMER_STORAGE_KEY = 'unity_offer_50m_loop_timestamp_v1';
-const TIMER_DURATION_MS = 50 * 60 * 1000; // 50 minutes in milliseconds (3,000,000 ms)
+const TIMER_STORAGE_KEY = 'unity_offer_50m_timer_v2';
+const TIMER_DURATION_MS = 50 * 60 * 1000; // Exactly 50 minutes (3,000,000 ms)
 
 export interface CountdownState {
   hours: number;
@@ -12,10 +12,10 @@ export interface CountdownState {
 }
 
 /**
- * Retrieves the persistent 50-minute target timestamp, or creates a new 50-minute cycle.
- * If expired, it automatically rolls over into the next 50-minute cycle.
+ * Retrieves the persistent 50-minute target timestamp, or starts fresh at 50:00.
+ * Automatically rolls over to a fresh 50-minute cycle when expired.
  */
-export function getOrCreate8HourTargetTimestamp(): number {
+export function getOrCreate50MinTargetTimestamp(): number {
   if (typeof window === 'undefined') return Date.now() + TIMER_DURATION_MS;
 
   try {
@@ -23,7 +23,6 @@ export function getOrCreate8HourTargetTimestamp(): number {
     if (stored) {
       let parsed = parseInt(stored, 10);
       if (!isNaN(parsed)) {
-        // If expired, roll over to the next 50-minute cycle
         if (parsed <= Date.now()) {
           const elapsedCycles = Math.floor((Date.now() - parsed) / TIMER_DURATION_MS) + 1;
           parsed = parsed + elapsedCycles * TIMER_DURATION_MS;
@@ -41,10 +40,9 @@ export function getOrCreate8HourTargetTimestamp(): number {
   }
 }
 
-export function calculate8HourRemaining(targetTimestamp: number): CountdownState {
+export function calculate50MinRemaining(targetTimestamp: number): CountdownState {
   let diffMs = targetTimestamp - Date.now();
 
-  // If expired, rollover to a fresh 50 minutes
   if (diffMs <= 0) {
     targetTimestamp = Date.now() + TIMER_DURATION_MS;
     try {
@@ -55,7 +53,7 @@ export function calculate8HourRemaining(targetTimestamp: number): CountdownState
     diffMs = TIMER_DURATION_MS;
   }
 
-  const totalSeconds = Math.max(0, Math.floor(diffMs / 1000));
+  const totalSeconds = Math.min(3000, Math.max(0, Math.ceil(diffMs / 1000)));
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
@@ -71,15 +69,11 @@ export function calculate8HourRemaining(targetTimestamp: number): CountdownState
 }
 
 /**
- * Custom React hook that runs an accurate 8-hour countdown timer
-/**
- * Custom React hook that runs an accurate 50-minute countdown timer
- * which continuously rolls over to a fresh 50 minutes upon completion,
- * and maintains exact state across page refreshes.
+ * Custom React hook running an accurate 50-minute countdown timer starting from 50:00.
  */
 export function useOfferCountdown(): CountdownState {
-  const [targetTimestamp, setTargetTimestamp] = useState<number>(() => getOrCreate8HourTargetTimestamp());
-  const [countdown, setCountdown] = useState<CountdownState>(() => calculate8HourRemaining(targetTimestamp));
+  const [targetTimestamp, setTargetTimestamp] = useState<number>(() => getOrCreate50MinTargetTimestamp());
+  const [countdown, setCountdown] = useState<CountdownState>(() => calculate50MinRemaining(targetTimestamp));
 
   useEffect(() => {
     const update = () => {
@@ -93,7 +87,7 @@ export function useOfferCountdown(): CountdownState {
         }
         setTargetTimestamp(currentTarget);
       }
-      setCountdown(calculate8HourRemaining(currentTarget));
+      setCountdown(calculate50MinRemaining(currentTarget));
     };
 
     update();

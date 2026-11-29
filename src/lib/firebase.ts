@@ -24,7 +24,7 @@ export const db = firestoreDb;
 const PRICING_DOC_PATH = ['settings', 'pricing'] as const;
 
 /**
- * Real-time listener for pricing settings, available seats, video URL & payment numbers across all devices.
+ * Real-time listener for pricing settings, available seats, video URL, payment numbers & brand logo across all devices.
  */
 export function subscribeToPricingSettings(
   onUpdate: (settings: PricingSettings) => void,
@@ -44,11 +44,11 @@ export function subscribeToPricingSettings(
             videoUrl: data.videoUrl || undefined,
             nagadNumber: data.nagadNumber || undefined,
             upayNumber: data.upayNumber || undefined,
+            logoUrl: typeof data.logoUrl === 'string' ? data.logoUrl : undefined,
           });
         }
       },
       (error) => {
-        // Handles temporary network/unavailable status gracefully
         console.warn('Firestore offline or reconnecting:', error?.message || error);
         if (onError) onError(error);
       }
@@ -60,7 +60,7 @@ export function subscribeToPricingSettings(
 }
 
 /**
- * Saves pricing, seat settings, video URL & payment numbers to Firestore in real-time.
+ * Saves pricing, seat settings, video URL, payment numbers & brand logo to Firestore in real-time.
  */
 export async function savePricingSettingsToFirestore(settings: PricingSettings): Promise<void> {
   try {
@@ -74,6 +74,9 @@ export async function savePricingSettingsToFirestore(settings: PricingSettings):
     if (settings.videoUrl) payload.videoUrl = settings.videoUrl;
     if (settings.nagadNumber) payload.nagadNumber = settings.nagadNumber;
     if (settings.upayNumber) payload.upayNumber = settings.upayNumber;
+    if (settings.logoUrl !== undefined) {
+      payload.logoUrl = settings.logoUrl;
+    }
 
     await setDoc(docRef, payload, { merge: true });
   } catch (err) {
@@ -98,6 +101,7 @@ export async function fetchPricingSettingsFromFirestore(): Promise<PricingSettin
         videoUrl: data.videoUrl || undefined,
         nagadNumber: data.nagadNumber || undefined,
         upayNumber: data.upayNumber || undefined,
+        logoUrl: typeof data.logoUrl === 'string' ? data.logoUrl : undefined,
       };
     }
     return null;

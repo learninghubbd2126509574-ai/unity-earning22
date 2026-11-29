@@ -5,6 +5,10 @@
         "isAutoPricing": "boolean",
         "manualPrice": "number",
         "availableSeats": "number",
+        "videoUrl": "string",
+        "nagadNumber": "string",
+        "upayNumber": "string",
+        "logoUrl": "string",
         "updatedAt": "string"
       }
     }

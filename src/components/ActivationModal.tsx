@@ -164,9 +164,8 @@ export const ActivationModal: React.FC<ActivationModalProps> = ({
                 </div>
               )}
               {method !== 'bKash' && (
-                <p className="text-[11px] text-[#667085] mt-2 font-normal flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#315CF5] shrink-0" />
-                  <span>{method === 'Nagad' ? 'নগদ' : 'উপায়'} এর <strong>"Send Money"</strong> অপশন থেকে {currentPrice} টাকা সেন্ড করুন।</span>
+                <p className="text-[11px] text-[#667085] mt-2 font-normal">
+                  {method === 'Nagad' ? 'নগদ' : 'উপায়'} এর <strong>"Send Money"</strong> অপশন থেকে {currentPrice} টাকা সেন্ড করুন।
                 </p>
               )}
             </div>

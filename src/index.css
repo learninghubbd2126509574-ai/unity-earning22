@@ -13,17 +13,20 @@
   }
 
   body {
-    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #FAFCFF;
     color: #0F172A;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     color: #0F172A;
+    letter-spacing: 0;
   }
 }
 
