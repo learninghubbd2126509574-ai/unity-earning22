@@ -12,9 +12,9 @@ interface MotionRevealProps {
 export const MotionReveal: React.FC<MotionRevealProps> = ({
   children,
   delay = 0,
-  direction = 'left',
+  direction = 'up',
   className = '',
-  distance = 30,
+  distance = 22,
 }) => {
   const prefersReduced = useReducedMotion();
 
@@ -22,14 +22,21 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
     return <div className={className}>{children}</div>;
   }
 
+  const safeDistance = Math.min(Math.max(distance, 0), 24);
+
   const getInitialProps = () => {
     switch (direction) {
-      case 'up': return { opacity: 0, y: distance, x: 0 };
-      case 'down': return { opacity: 0, y: -distance, x: 0 };
-      case 'left': return { opacity: 0, x: -distance, y: 0 };
-      case 'right': return { opacity: 0, x: distance, y: 0 };
-      case 'none': return { opacity: 0, x: 0, y: 0 };
-      default: return { opacity: 0, x: -distance, y: 0 };
+      case 'down':
+        return { opacity: 0, y: -safeDistance, x: 0 };
+      case 'left':
+        return { opacity: 0, x: -safeDistance, y: 0 };
+      case 'right':
+        return { opacity: 0, x: safeDistance, y: 0 };
+      case 'none':
+        return { opacity: 0, x: 0, y: 0 };
+      case 'up':
+      default:
+        return { opacity: 0, y: safeDistance, x: 0 };
     }
   };
 
@@ -41,10 +48,10 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
         x: 0,
         y: 0,
       }}
-      viewport={{ once: true, margin: '-40px' }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.7,
-        ease: [0.16, 1, 0.3, 1],
+        duration: 0.6,
+        ease: [0.22, 1, 0.36, 1],
         delay,
       }}
       className={className}

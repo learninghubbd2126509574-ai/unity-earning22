@@ -13,9 +13,12 @@ import {
   Play,
   RefreshCw,
   Award,
-  Flame,
   Gift,
-  Sparkles,
+  Star,
+  CalendarCheck,
+  Users,
+  GraduationCap,
+  Wallet,
 } from 'lucide-react';
 import { triggerSuccessFeedback, triggerBigOfferCelebration } from '../utils/confettiFeedback';
 import { useOfferCountdown } from '../utils/timerUtils';
@@ -39,6 +42,7 @@ interface OfferCardProps {
   videoUrl?: string;
   nagadNumber?: string;
   upayNumber?: string;
+  logoUrl?: string;
 }
 
 export const OfferCard: React.FC<OfferCardProps> = ({
@@ -51,11 +55,19 @@ export const OfferCard: React.FC<OfferCardProps> = ({
   videoUrl = DEFAULT_VIDEO_URL,
   nagadNumber = DEFAULT_NAGAD_NUMBER,
   upayNumber = DEFAULT_UPAY_NUMBER,
+  logoUrl,
 }) => {
   const [copiedNumber, setCopiedNumber] = useState<string | null>(null);
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
   const [showPaymentSection, setShowPaymentSection] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const countdown = useOfferCountdown();
+
+  const todayLabel = new Date().toLocaleDateString('en-GB', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  });
 
   const embedUrl = getYouTubeEmbedUrl(videoUrl, true);
   const videoThumbnail = getYouTubeThumbnailUrl(videoUrl);
@@ -110,36 +122,57 @@ export const OfferCard: React.FC<OfferCardProps> = ({
   ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-8 overflow-x-clip font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
+    <div className="w-full max-w-6xl mx-auto px-1.5 sm:px-6 pt-3.5 sm:pt-8 overflow-x-clip font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       
-      {/* Compact Executive Hero Header */}
-      <MotionReveal direction="left" distance={28} className="text-center max-w-3xl mx-auto mb-5 sm:mb-9 font-['Plus_Jakarta_Sans',sans-serif]">
-        <h1 className="font-bold text-[#0F172A] leading-[1.24] sm:leading-[1.18] flex flex-col items-center tracking-tight">
-          <span className="block text-[17px] sm:text-[26px] lg:text-[31px] font-semibold text-slate-700">
+      {/* Executive Hero Header */}
+      <MotionReveal direction="up" distance={16} className="text-center max-w-3xl mx-auto mb-5 sm:mb-10 pt-1 sm:pt-2 px-1.5 sm:px-0 font-['Plus_Jakarta_Sans',sans-serif]">
+        <div className="inline-flex items-center gap-2.5 mb-2.5 sm:mb-3">
+          <span aria-hidden="true" className="w-5 sm:w-7 h-px bg-[#0056D2]/60" />
+          <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#0056D2] uppercase">
+            Unity Earning Platform
+          </span>
+          <span aria-hidden="true" className="w-5 sm:w-7 h-px bg-[#0056D2]/60" />
+        </div>
+
+        <h1 className="font-extrabold leading-[1.16] sm:leading-[1.14] tracking-[-0.025em] flex flex-col items-center">
+          <span className="block text-[21px] sm:text-[32px] lg:text-[40px] text-[#0F172A]">
             Learn Practical IT Skills,
           </span>
-          <span className="block text-[19px] sm:text-[30px] lg:text-[36px] font-extrabold text-[#0F172A] mt-0.5">
+          <span className="block text-[21px] sm:text-[32px] lg:text-[40px] text-[#0056D2] mt-0.5">
             Build a Self-Reliant Career
           </span>
         </h1>
 
-        <p className="text-xs sm:text-[15px] text-slate-600 mt-2.5 max-w-xl mx-auto font-normal leading-[1.6]">
-          16+ career-focused courses, dedicated mentor guidance, and lifetime course updates in one membership.
+        <p className="text-[12.5px] sm:text-[15px] text-slate-600 mt-3 max-w-lg mx-auto font-normal leading-[1.6]">
+          16+ career-focused courses, dedicated mentor guidance, and lifetime course updates in one structured membership.
         </p>
 
-        {/* Compact Single-Line Proof Strip */}
-        <div className="mt-3.5 pt-3 border-t border-slate-200/80 flex items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-[13px] text-slate-600 font-medium tabular-nums">
-          <span className="whitespace-nowrap">
-            <strong className="text-[#0F172A] font-bold">63,000+</strong> Learners
-          </span>
-          <span aria-hidden="true" className="h-3 w-px bg-slate-300 shrink-0" />
-          <span className="whitespace-nowrap">
-            <strong className="text-[#0F172A] font-bold">4.9/5</strong> (12,500+ Reviews)
-          </span>
-          <span aria-hidden="true" className="h-3 w-px bg-slate-300 shrink-0" />
-          <span className="whitespace-nowrap">
-            <strong className="text-[#0F172A] font-bold">24/7</strong> Support
-          </span>
+        {/* Executive Single-Line Trust Metrics */}
+        <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-200/90 flex items-center justify-center divide-x divide-slate-200 max-w-md mx-auto tabular-nums">
+          <div className="flex-1 px-2 sm:px-4 text-center">
+            <span className="block text-[13px] sm:text-base font-extrabold text-[#0F172A] leading-tight">
+              63,000+
+            </span>
+            <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5 whitespace-nowrap">
+              Active Learners
+            </span>
+          </div>
+          <div className="flex-1 px-2 sm:px-4 text-center">
+            <span className="block text-[13px] sm:text-base font-extrabold text-[#0F172A] leading-tight">
+              4.9 / 5
+            </span>
+            <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5 whitespace-nowrap">
+              12,500+ Reviews
+            </span>
+          </div>
+          <div className="flex-1 px-2 sm:px-4 text-center">
+            <span className="block text-[13px] sm:text-base font-extrabold text-[#0F172A] leading-tight">
+              24 / 7
+            </span>
+            <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5 whitespace-nowrap">
+              Mentor Support
+            </span>
+          </div>
         </div>
       </MotionReveal>
 
@@ -151,27 +184,29 @@ export const OfferCard: React.FC<OfferCardProps> = ({
           
           {/* Primary Offer Card */}
           <MotionReveal
-            direction="right"
-            distance={36}
-            className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm font-['Plus_Jakarta_Sans',sans-serif]"
+            direction="up"
+            distance={20}
+            delay={0.06}
+            className="bg-white border border-slate-200 rounded-xl sm:rounded-3xl p-3 sm:p-7 shadow-sm font-['Plus_Jakarta_Sans',sans-serif]"
           >
             {/* 1. Top Special Offer Row */}
-            <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-100 flex-wrap">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4.5 h-4.5 text-[#0056D2]" />
-                <span className="text-sm sm:text-base font-bold text-[#0F172A]">
+            <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
+              <div className="min-w-0">
+                <span className="text-sm sm:text-base font-bold text-[#0F172A] block leading-tight">
                   Special Offer
+                </span>
+                <span className="text-[11px] sm:text-xs font-medium text-slate-500 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
+                  স্পেশাল মেম্বারশিপ অফার · ৫৫% ছাড়
                 </span>
               </div>
 
               <button
                 type="button"
                 onClick={handleCelebrate}
-                title="Click to view 55% OFF fireworks"
-                className="inline-flex items-center gap-1.5 bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm cursor-pointer transition-transform hover:scale-[1.03] active:scale-95 whitespace-nowrap shrink-0"
+                title="55% Special Discount"
+                className="text-[11px] sm:text-xs font-bold text-[#0056D2] bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] px-3 py-1.5 rounded-lg cursor-pointer transition-colors whitespace-nowrap shrink-0 tabular-nums"
               >
-                <Flame className="w-3.5 h-3.5 fill-amber-200 text-amber-200" />
-                <span>55% Special Discount Active!</span>
+                55% OFF Active
               </button>
             </div>
 
@@ -217,90 +252,136 @@ export const OfferCard: React.FC<OfferCardProps> = ({
               </div>
             </div>
 
-            {/* 3. Sleek YouTube-Thumbnail-Sized 6-Poster Carousel */}
-            <OfferPosterCarousel onPosterClick={handleCelebrate} />
+            {/* 3. Branded Bilingual 8-Slide Commercial Offer Banner Carousel */}
+            <OfferPosterCarousel
+              onPosterClick={handleCelebrate}
+              logoUrl={logoUrl}
+              currentPrice={currentPrice}
+            />
 
-            {/* 4. Formal Admission Price & Refined Cashback / Seat / Activation Controls */}
-            <div className="pt-4 border-t border-slate-100 space-y-4 font-['Plus_Jakarta_Sans',sans-serif]">
+            {/* 4. Product-Style Student Account Pricing & Activation Card */}
+            <div className="pt-4 border-t border-slate-100 space-y-3.5 font-['Plus_Jakarta_Sans',sans-serif]">
               
-              {/* Regular Fee + 55% OFF Celebration Row */}
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs font-extrabold text-[#0056D2] tracking-widest uppercase">
-                  ADMISSION FEE
-                </span>
-
-                <div className="flex items-center gap-2.5">
-                  <span className="text-xs sm:text-sm font-medium text-slate-500">
-                    Regular Fee:
-                  </span>
-                  <span className="text-sm font-bold text-rose-600 line-through decoration-rose-500 decoration-2 font-mono tabular-nums">
-                    ৳1,100
-                  </span>
+              {/* Comfortable Inner Padding for Header, Price & Activation Date */}
+              <div className="px-1 sm:px-2 space-y-3">
+                {/* Account Header Row: Interactive Party Logo + Title + Rating */}
+                <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={handleCelebrate}
-                    title="55% OFF ক্লিক করে আতশবাজি দেখুন!"
-                    className="inline-flex items-center gap-1 text-[11px] font-extrabold text-white bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-amber-500 px-3 py-1 rounded-lg shadow-xs tracking-wider uppercase cursor-pointer transition-transform hover:scale-105 active:scale-95 whitespace-nowrap shrink-0"
+                    title="Tap for a celebration!"
+                    aria-label="Unity Earning celebration"
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-50 border border-slate-200/90 hover:border-[#0056D2]/60 active:scale-95 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer transition-all shadow-2xs"
                   >
-                    <span>55% OFF 🎉</span>
+                    {logoUrl && !logoFailed ? (
+                      <img
+                        src={logoUrl}
+                        alt="Unity Earning Student Account"
+                        referrerPolicy="no-referrer"
+                        onError={() => setLogoFailed(true)}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <GraduationCap className="w-5 h-5 text-[#0056D2]" />
+                    )}
                   </button>
+
+                  <span
+                    aria-hidden="true"
+                    className="w-px h-7 sm:h-8 bg-slate-200/90 shrink-0"
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-lg sm:text-[21px] font-extrabold text-[#0F172A] leading-tight tracking-tight truncate">
+                      Student Account
+                    </h2>
+                    <div className="mt-0.5 flex items-center gap-1.5 text-xs sm:text-[13px] tabular-nums">
+                      <Star className="w-3.5 h-3.5 text-[#0056D2] fill-[#0056D2] shrink-0" />
+                      <span className="font-bold text-[#0F172A]">4.9</span>
+                      <span className="text-slate-500 font-medium">(12,500+ ratings)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Balanced Admission Fee Box directly below Student Account */}
+                <div className="space-y-2.5 rounded-xl bg-slate-50/80 border border-slate-200/80 px-3.5 sm:px-4 py-3.5">
+                  {/* Label + Highlighted 55% OFF Row */}
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+                    <span className="text-[11px] sm:text-xs font-extrabold tracking-[0.12em] text-[#0056D2] uppercase">
+                      Admission Fee
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCelebrate}
+                      className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-gradient-to-r from-[#F43F5E] to-[#F97316] text-white text-[11px] sm:text-xs font-extrabold tracking-wide shadow-xs hover:brightness-105 active:scale-95 transition-all cursor-pointer tabular-nums"
+                    >
+                      55% OFF
+                    </button>
+                  </div>
+
+                  {/* Main Price Row with Wallet Icon & Crisp .00 Decimal */}
+                  <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 tabular-nums">
+                    <Wallet className="w-5 h-5 sm:w-6 sm:h-6 text-[#0056D2] shrink-0" />
+                    <span className="inline-flex items-baseline leading-none">
+                      <span className="text-[32px] sm:text-[38px] font-extrabold tracking-tight text-[#0F172A]">
+                        {currentPrice.toLocaleString('en-US')}
+                      </span>
+                      <span className="text-lg sm:text-xl font-bold text-slate-500">
+                        .00
+                      </span>
+                      <span className="ml-1.5 text-sm sm:text-base font-bold text-slate-600">
+                        BDT
+                      </span>
+                    </span>
+                    <span className="text-sm sm:text-base font-semibold text-rose-600/85 line-through decoration-rose-600 decoration-2 leading-none">
+                      1,100 BDT
+                    </span>
+                  </div>
+
+                  {/* Dynamic Today's Instant Activation Row */}
+                  <div className="flex items-center gap-2 text-[12.5px] sm:text-[13.5px] text-slate-700 pt-0.5">
+                    <CalendarCheck className="w-4 h-4 text-[#059669] shrink-0" />
+                    <span>
+                      Instant activation today,{' '}
+                      <strong className="font-bold text-[#0F172A]">{todayLabel}</strong>
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* Hero Amount Typography */}
-              <div className="text-center py-3 bg-[#F8FAFC] rounded-2xl border border-slate-200/80 px-4">
-                <div className="flex items-baseline justify-center gap-2 font-['Plus_Jakarta_Sans',sans-serif]">
-                  <span className="text-5xl sm:text-7xl font-extrabold tracking-tight text-[#0F172A] leading-none tabular-nums">
-                    {currentPrice}
-                  </span>
-                  <span className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-none uppercase">
-                    BDT
-                  </span>
-                </div>
-                <p className="text-[11px] sm:text-xs text-[#059669] font-bold mt-2 tracking-wider uppercase">
-                  LIFETIME ALL-IN-ONE WORK ACCESS GUARANTEED
-                </p>
-              </div>
-
-              {/* Formal Summary Ledger: Welcome Cashback & Enrollment Quota */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-y border-slate-200 bg-slate-50/60 font-['Plus_Jakarta_Sans',sans-serif]">
-                {/* Item 1: Instant Cashback */}
+              {/* Streamlined 2-Column Cashback & Seat Summary (Calm & Uncluttered) */}
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={onOpenActivation}
-                  className="group w-full py-3.5 px-3 sm:px-4 flex items-center justify-between gap-3 hover:bg-slate-100/80 transition-colors duration-150 cursor-pointer text-left"
+                  className="group w-full rounded-xl border border-emerald-200/80 bg-emerald-50/40 hover:bg-emerald-50/80 px-3 py-2.5 sm:px-3.5 sm:py-3 transition-colors cursor-pointer text-left"
                 >
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-medium text-slate-500 leading-tight">
-                      Guaranteed Joining Bonus
-                    </div>
-                    <div className="text-sm font-bold text-[#0F172A] leading-snug mt-0.5 tabular-nums">
-                      300 BDT Instant Cashback
-                    </div>
+                  <div className="flex items-center justify-between gap-1 text-[11px] font-semibold text-[#059669]">
+                    <span className="inline-flex items-center gap-1 min-w-0">
+                      <Gift className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">Cashback</span>
+                    </span>
+                    <ArrowRight className="w-3 h-3 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#059669] shrink-0 whitespace-nowrap">
-                    <span>Details</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  <div className="mt-1 text-[15px] sm:text-[17px] font-extrabold text-[#0F172A] leading-tight tabular-nums">
+                    300 BDT
                   </div>
                 </button>
 
-                {/* Item 2: Available Seats */}
                 <button
                   type="button"
                   onClick={handleAccountActiveClick}
-                  className="group w-full py-3.5 px-3 sm:px-4 flex items-center justify-between gap-3 hover:bg-slate-100/80 transition-colors duration-150 cursor-pointer text-left"
+                  className="group w-full rounded-xl border border-blue-200/80 bg-blue-50/40 hover:bg-blue-50/80 px-3 py-2.5 sm:px-3.5 sm:py-3 transition-colors cursor-pointer text-left"
                 >
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-medium text-slate-500 leading-tight">
-                      Limited Enrollment Quota
-                    </div>
-                    <div className="text-sm font-bold text-[#0F172A] leading-snug mt-0.5 tabular-nums">
-                      {availableSeats} Seats Remaining
-                    </div>
+                  <div className="flex items-center justify-between gap-1 text-[11px] font-semibold text-[#0056D2]">
+                    <span className="inline-flex items-center gap-1 min-w-0">
+                      <Users className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">Seats Left</span>
+                    </span>
+                    <ArrowRight className="w-3 h-3 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0056D2] shrink-0 whitespace-nowrap">
-                    <span>Reserve</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  <div className="mt-1 text-[15px] sm:text-[17px] font-extrabold text-[#0F172A] leading-tight tabular-nums">
+                    {availableSeats} Available
                   </div>
                 </button>
               </div>
@@ -309,10 +390,10 @@ export const OfferCard: React.FC<OfferCardProps> = ({
               <button
                 type="button"
                 onClick={handleAccountActiveClick}
-                className="w-full h-13 sm:h-14 px-6 bg-[#0056D2] hover:bg-[#0044A8] active:bg-[#00398F] text-white text-sm sm:text-[15px] font-semibold rounded-xl flex items-center justify-center gap-2.5 shadow-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                className="w-full h-12 sm:h-13 px-6 bg-[#0056D2] hover:bg-[#0044A8] active:bg-[#00398F] text-white text-sm sm:text-[15px] font-semibold rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors duration-150 cursor-pointer whitespace-nowrap"
               >
                 <ShieldCheck className="w-4.5 h-4.5 shrink-0" />
-                <span>Activate Account Now</span>
+                <span>Activate Now</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
             </div>
@@ -320,8 +401,9 @@ export const OfferCard: React.FC<OfferCardProps> = ({
 
           {/* Dedicated English Activation Benefits Section */}
           <MotionReveal
-            direction="left"
-            distance={24}
+            direction="up"
+            distance={20}
+            delay={0.05}
             className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm font-['Plus_Jakarta_Sans',sans-serif]"
           >
             <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-200">
@@ -543,7 +625,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({
         <div className="lg:col-span-5 min-w-0 space-y-6">
           
           {/* 12 Courses Index */}
-          <MotionReveal distance={24} className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+          <MotionReveal direction="up" distance={20} delay={0.06} className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200 gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <Zap className="w-4 h-4 text-[#0056D2] shrink-0" />
@@ -577,7 +659,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({
           </MotionReveal>
 
           {/* Membership Benefits Card */}
-          <MotionReveal distance={24} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <MotionReveal direction="up" distance={20} delay={0.1} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
             <div className="flex items-center gap-2 pb-3 border-b border-slate-200">
               <Award className="w-4 h-4 text-[#0056D2]" />
               <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">

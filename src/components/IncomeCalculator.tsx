@@ -36,8 +36,8 @@ export const IncomeCalculator: React.FC<IncomeCalculatorProps> = ({
   const monthlyIncome = dailyIncome * 26; // 26 working days
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-10 sm:py-16 overflow-x-clip font-['Hind_Siliguri']">
-      <MotionReveal distance={20} className="card-premium bg-white rounded-3xl p-5 sm:p-10 border border-[#E2E8F0] shadow-md">
+    <div className="w-full max-w-4xl mx-auto px-1.5 sm:px-4 py-10 sm:py-16 overflow-x-clip font-['Hind_Siliguri']">
+      <MotionReveal distance={20} className="card-premium bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-[#E2E8F0] shadow-md">
         
         <div className="flex items-center gap-3.5 mb-8 pb-5 border-b border-[#E2E8F0]">
           <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#0056D2]">

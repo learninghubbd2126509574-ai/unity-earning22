@@ -202,6 +202,7 @@ export default function App() {
               videoUrl={videoUrl}
               nagadNumber={nagadNumber}
               upayNumber={upayNumber}
+              logoUrl={logoUrl}
             />
 
             {/* 2. Key Features Section */}

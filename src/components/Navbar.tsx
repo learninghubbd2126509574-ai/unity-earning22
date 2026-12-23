@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Slimmer Main 3-Zone Top Bar */}
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-2 sm:gap-8">
+      <div className="max-w-6xl mx-auto px-2.5 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-2 sm:gap-8">
         {/* Zone 1: Circular Logo + Black Heading (UNITY EARNING / E-Learning Platform) */}
         <button
           type="button"

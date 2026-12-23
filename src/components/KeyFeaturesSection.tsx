@@ -40,12 +40,16 @@ export function KeyFeaturesSection({ onOpenActivation }: KeyFeaturesSectionProps
 
   return (
     <section className="w-full max-w-full overflow-x-clip py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6">
+      <div className="max-w-6xl mx-auto px-1.5 sm:px-6">
         
         {/* Section Header */}
-        <MotionReveal distance={16} className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="text-xs font-bold text-[#0056D2] mb-2">
-            কেন ইউনিটি আর্নিং প্ল্যাটফর্ম বেছে নেবেন
+        <MotionReveal direction="up" distance={16} className="text-center max-w-3xl mx-auto mb-9 sm:mb-13">
+          <div className="inline-flex items-center gap-2 mb-2.5">
+            <span aria-hidden="true" className="w-5 h-px bg-[#0056D2]/60" />
+            <span className="text-[11px] font-bold text-[#0056D2] tracking-wide">
+              কেন ইউনিটি আর্নিং প্ল্যাটফর্ম বেছে নেবেন
+            </span>
+            <span aria-hidden="true" className="w-5 h-px bg-[#0056D2]/60" />
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] leading-[1.35] [text-wrap:balance]">
@@ -57,18 +61,17 @@ export function KeyFeaturesSection({ onOpenActivation }: KeyFeaturesSectionProps
           </p>
         </MotionReveal>
 
-        {/* 4-Column Unsloped Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        {/* 4-Column Executive Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {features.map((feat, idx) => {
             const Icon = feat.icon;
-            const direction = idx % 2 === 0 ? 'left' : 'right';
             return (
               <MotionReveal
                 key={idx}
-                delay={idx * 0.08}
-                direction={direction}
-                distance={36}
-                className="p-6 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl group hover:border-slate-300 transition-colors duration-200 shadow-xs"
+                delay={idx * 0.07}
+                direction="up"
+                distance={20}
+                className="p-5 sm:p-6 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl group hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 shadow-xs"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
@@ -91,7 +94,7 @@ export function KeyFeaturesSection({ onOpenActivation }: KeyFeaturesSectionProps
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3.5 border-t border-[#E2E8F0] flex items-center gap-1.5 text-xs font-bold text-[#0056D2]">
+                <div className="mt-6 pt-3.5 border-t border-slate-200/80 flex items-center gap-1.5 text-xs font-bold text-[#0056D2]">
                   <CheckCircle2 className="w-4 h-4 text-[#059669]" />
                   <span>ভেরিফাইড মেম্বারশিপ বেনিফিট</span>
                 </div>

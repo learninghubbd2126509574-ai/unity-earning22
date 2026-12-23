@@ -26,7 +26,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
   const WHATSAPP_CHANNEL_LINK = "https://whatsapp.com/channel/0029VbB4RqI3mFY5nkzbCs0p";
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-10 sm:py-14 font-['Hind_Siliguri'] overflow-x-clip">
+    <div className="w-full max-w-4xl mx-auto px-1.5 sm:px-4 py-10 sm:py-14 font-['Hind_Siliguri'] overflow-x-clip">
       <MotionReveal direction="up" distance={30} className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
         <div className="text-xs font-bold text-[#0056D2] mb-2">
           সাধারণ জিজ্ঞাসা ও উত্তর
@@ -85,13 +85,13 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
           return (
             <MotionReveal
               key={faq.id}
-              direction={idx % 2 === 0 ? 'left' : 'right'}
-              delay={idx * 0.05}
-              distance={40}
+              direction="up"
+              delay={idx * 0.04}
+              distance={16}
               className={`rounded-xl border transition-all duration-200 ${
                 isOpen 
-                  ? 'bg-white border-[#315CF5] shadow-xs' 
-                  : 'bg-white border-[#E4E7EC] hover:border-[#D0D5DD]'
+                  ? 'bg-white border-[#315CF5] shadow-sm' 
+                  : 'bg-white border-[#E4E7EC] hover:border-slate-300'
               }`}
             >
               <button

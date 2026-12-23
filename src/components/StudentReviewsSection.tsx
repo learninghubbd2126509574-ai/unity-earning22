@@ -88,7 +88,7 @@ export function StudentReviewsSection() {
 
   return (
     <section className="w-full max-w-full overflow-x-clip py-12 sm:py-16 font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6">
+      <div className="max-w-6xl mx-auto px-1.5 sm:px-6">
         
         {/* Section Header */}
         <MotionReveal distance={16} className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
@@ -131,12 +131,12 @@ export function StudentReviewsSection() {
           {reviews.map((rev, idx) => (
             <MotionReveal
               key={rev.id}
-              direction={idx % 2 === 0 ? 'left' : 'right'}
+              direction="up"
               delay={idx * 0.05}
-              distance={30}
-              className="w-[82vw] max-w-[320px] sm:w-[340px] sm:max-w-[340px] shrink-0"
+              distance={18}
+              className="w-[84vw] max-w-[320px] sm:w-[340px] sm:max-w-[340px] shrink-0"
             >
-              <div className="h-full card-premium p-6 sm:p-7 bg-white border border-[#E2E8F0] rounded-2xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300">
+              <div className="h-full card-premium p-5 sm:p-7 bg-white border border-[#E2E8F0] rounded-2xl flex flex-col justify-between shadow-xs hover:shadow-md hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-300">
               <div>
                 {/* Rating & Verified Tag */}
                 <div className="flex items-center justify-between mb-3.5">

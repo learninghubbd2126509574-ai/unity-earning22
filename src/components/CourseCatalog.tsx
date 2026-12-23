@@ -93,7 +93,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
   };
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-12 sm:py-16 overflow-x-clip font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
+    <section className="w-full max-w-6xl mx-auto px-1.5 sm:px-6 py-12 sm:py-16 overflow-x-clip font-['Hind_Siliguri','Noto_Sans_Bengali',sans-serif]">
       
       {/* Section Header */}
       <MotionReveal distance={16} className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
@@ -144,7 +144,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         
         {/* Left Column (5 Cols): Responsive Course Cards List */}
-        <MotionReveal direction="left" distance={40} className="lg:col-span-5 min-w-0 space-y-3">
+        <MotionReveal direction="up" distance={20} className="lg:col-span-5 min-w-0 space-y-3">
           <div className="flex items-center justify-between px-1 text-xs text-[#64748B] font-semibold">
             <span>কোর্স সিলেক্ট করে বিস্তারিত দেখুন:</span>
             <span>{filteredCourses.length}টি কোর্স দৃশ্যমান</span>
@@ -221,7 +221,7 @@ export const CourseCatalog: React.FC<CourseCatalogProps> = ({
 
         {/* Right Column (7 Cols): Detailed View, Curriculum & Practice Simulator */}
         <div className="lg:col-span-7 min-w-0">
-          <MotionReveal direction="right" distance={40} className="card-premium bg-white rounded-2xl p-5 sm:p-7 border border-[#E2E8F0] space-y-5 shadow-sm">
+          <MotionReveal direction="up" distance={20} delay={0.08} className="card-premium bg-white rounded-2xl p-4 sm:p-7 border border-[#E2E8F0] space-y-5 shadow-sm">
             
             {/* Active Course Banner */}
             <div className="bg-gradient-to-br from-[#FAFCFF] via-[#EFF6FF]/50 to-white p-5 rounded-2xl border border-[#BFDBFE]">
